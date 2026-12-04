@@ -1,0 +1,32 @@
+---
+layout: default
+title: News
+permalink: /news/
+---
+{% assign by_year = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+<section class="container page-head">
+  <h1>News</h1>
+  <p class="lead">Talks, papers and lab events, newest first.</p>
+</section>
+
+<section class="container pb">
+  {% for y in by_year %}
+  <div style="margin-bottom: 64px">
+    <h2 style="margin-bottom: 16px">{{ y.name }}</h2>
+    <div class="table-wrap">
+      <table class="stack" style="min-width: 680px">
+        <thead><tr><th scope="col">Date</th><th scope="col">Event</th><th scope="col">Type</th></tr></thead>
+        <tbody>
+          {% for post in y.items %}
+          <tr>
+            <td class="date">{{ post.event_date | split: ", 20" | first }}</td>
+            <td class="main"><a href="{{ post.url | relative_url }}">{{ post.summary }}</a></td>
+            <td class="kind">{{ post.type }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {% endfor %}
+</section>

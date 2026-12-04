@@ -1,0 +1,114 @@
+---
+layout: default
+title: Systems and Synthetic Biology Lab
+redirect_from:
+  - /home/
+---
+{% comment %}
+The dark band at the top. assets/js/hero.js draws the moving particles on the canvas, centered in .hero-stage,
+and runs the four step buttons. Without JavaScript the right-hand column is hidden and the text takes the full width.
+{% endcomment %}
+<section class="hero-dark" id="hero">
+  <canvas class="hero-canvas" aria-hidden="true"></canvas>
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="hero-kicker">Systems and Synthetic Biology Lab, Chonnam National University</p>
+      <h1><span>Understand microbes.</span> <span>Engineer new ones.</span></h1>
+      <p class="lead">We combine systems biology, synthetic biology and AI.</p>
+      <div class="actions">
+        <a class="btn" href="{{ '/research/' | relative_url }}">Our research</a>
+        <a class="btn-outline" href="{{ '/join/' | relative_url }}">Join the lab</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="hero-stage" role="img" aria-label="Animation: particles gather into a microbe, a ring of genome-scale data, a neural network and a DNA helix, the steps of our research cycle."></div>
+      <div class="hero-steps">
+        <button type="button" data-step="0">Microbe<i></i></button>
+        <button type="button" data-step="1">Measure<i></i></button>
+        <button type="button" data-step="2">Learn<i></i></button>
+        <button type="button" data-step="3">Build<i></i></button>
+        <button type="button" class="hero-pause" aria-label="Pause animation">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path class="when-playing" d="M4 3h3v10H4zM9 3h3v10H9z"></path><path class="when-paused" d="M5 3l8 5-8 5z"></path></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+<script src="{{ '/assets/js/hero.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}" defer></script>
+
+<section class="section gray">
+  <div class="container">
+    <h2 style="margin-bottom: 40px">What we do</h2>
+    <div class="grid-3">
+      <div class="card">
+        {% include icon.html name="systems" %}
+        <p class="eyebrow" style="margin: 0">01  Systems biology</p>
+        <h3>Measuring cells at genome scale</h3>
+        <p class="grow">Multi-omics data across hundreds of conditions, built into genome-scale metabolic and regulatory models.</p>
+        <a class="more" href="{{ '/research/' | relative_url }}#systems">Learn more</a>
+      </div>
+      <div class="card">
+        {% include icon.html name="ai" %}
+        <p class="eyebrow" style="margin: 0">02  AI and machine learning</p>
+        <h3>Learning biology from data</h3>
+        <p class="grow">Explainable machine learning and deep learning, including genome language models such as Evo 2, that link DNA sequence to function.</p>
+        <a class="more" href="{{ '/research/' | relative_url }}#ai">Learn more</a>
+      </div>
+      <div class="card">
+        {% include icon.html name="synbio" %}
+        <p class="eyebrow" style="margin: 0">03  Synthetic biology</p>
+        <h3>Building microbes with new functions</h3>
+        <p class="grow">CRISPR tools, genetic circuits and laboratory evolution for CO<sub>2</sub>-fixing acetogens, tumor-targeting <em>Salmonella</em> and cell factories.</p>
+        <a class="more" href="{{ '/research/' | relative_url }}#synbio">Learn more</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>Selected publications</h2>
+      <a href="{{ '/publications/' | relative_url }}">All publications</a>
+    </div>
+    <div class="rows">
+      {% assign selected = site.data.publications | where: "selected", true %}
+      {% for p in selected %}
+      <a class="row-link" href="https://doi.org/{{ p.doi }}">
+        <span class="year">{{ p.year }}</span>
+        <span class="what">
+          <span class="title">{{ p.title }}</span>
+          <span class="muted">{{ p.journal }}</span>
+        </span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section tight-top">
+  <div class="container">
+    <div class="section-head">
+      <h2>News</h2>
+      <a href="{{ '/news/' | relative_url }}">All news</a>
+    </div>
+    <div class="grid-3">
+      {% for post in site.posts limit: 3 %}
+      <a class="card outline" href="{{ post.url | relative_url }}" style="text-decoration: none; color: inherit">
+        <p class="muted">{{ post.event_date }}</p>
+        <p style="font-weight: 600">{{ post.summary }}</p>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section short gray">
+  <div class="container banner">
+    <div>
+      <h2>Join the lab</h2>
+      <p>We welcome undergraduate researchers, graduate students and postdoctoral researchers. You will learn experiments and data analysis side by side.</p>
+    </div>
+    <a class="btn" href="{{ '/join/' | relative_url }}">How to apply</a>
+  </div>
+</section>

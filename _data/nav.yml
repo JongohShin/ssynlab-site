@@ -1,0 +1,16 @@
+# Main menu, in order. highlight: true colors the item navy.
+- title: Research
+  url: /research/
+- title: People
+  url: /people/
+- title: Publications
+  url: /publications/
+- title: News
+  url: /news/
+- title: Teaching
+  url: /teaching/
+- title: Lab life
+  url: /lab-life/
+- title: Join us
+  url: /join/
+  highlight: true

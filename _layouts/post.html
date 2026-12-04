@@ -1,0 +1,13 @@
+---
+layout: default
+---
+<section class="container post-head">
+  <a class="back" href="{{ '/news/' | relative_url }}">All news</a>
+  <h1 style="margin-top: 16px">{{ page.title }}</h1>
+  <p class="post-meta">{{ page.event_date }}{% if page.type %}, {{ page.type }}{% endif %}</p>
+</section>
+<article class="container">
+  <div class="post-body">
+    {{ content }}
+  </div>
+</article>

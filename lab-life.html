@@ -1,0 +1,29 @@
+---
+layout: default
+title: Lab life
+permalink: /lab-life/
+description: Photos of life in and around SSyn Lab
+redirect_from:
+  - /photo/
+---
+{% comment %} The photos, with their dates and titles, are listed in _data/gallery.yml. A click opens the full picture. {% endcomment %}
+<section class="container page-head">
+  <h1>Lab life</h1>
+  <p class="lead">Snapshots of life in and around the lab.</p>
+</section>
+
+<section class="container pb" style="--pb: 104px">
+  <div class="gallery">
+    {% for ph in site.data.gallery %}
+    <figure>
+      <a href="{{ ph.file | relative_url }}"><img src="{{ ph.file | relative_url }}" alt="{{ ph.alt | default: ph.title }}" loading="lazy"></a>
+      {% if ph.date or ph.title %}
+      <figcaption>
+        {% if ph.date %}<span class="muted">{{ ph.date }}</span>{% endif %}
+        {% if ph.title %}<span class="title">{{ ph.title }}</span>{% endif %}
+      </figcaption>
+      {% endif %}
+    </figure>
+    {% endfor %}
+  </div>
+</section>

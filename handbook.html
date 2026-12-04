@@ -1,0 +1,176 @@
+---
+layout: default
+title: 연구실 및 대학원 진학 관련 안내
+permalink: /handbook/
+description: 실험생물학(학부), 학부 인턴십, 대학원 진학을 정리한 SSyn Lab 핸드북
+lang: ko
+---
+{% comment %}
+The lab handbook for prospective students. It is the one Korean page of the site, on purpose: it is written for
+students in Korea (the owner's decision, stated in the handbook itself). The text follows the owner's original
+handbook on Craft (https://jongoh.craft.me/KPrkQX2p7L9d39, copied 2026-12-04); change the wording only when the owner asks. "lang: ko" above also loads the Korean web font
+(see _layouts/default.html).
+{% endcomment %}
+<section class="container page-head">
+  <p><a class="back" href="{{ '/join/' | relative_url }}" lang="en">Back to Join the lab</a></p>
+  <h1>연구실 및 대학원 진학 관련 안내</h1>
+  <p class="lead">본 연구실의 실험생물학(학부), 학부 인턴십, 대학원 진학을 정리한 핸드북입니다.</p>
+  <p class="muted" style="margin-top: 16px">본 페이지는 한국인 학생들을 위한 페이지로, 의도적으로 한국어로 작성되었습니다. <span lang="en">This page is written in Korean for students in Korea; the English guide is on <a href="{{ '/join/' | relative_url }}">Join the lab</a>.</span></p>
+
+  <nav class="grid-3 snug hb-toc" aria-label="핸드북 목차">
+    <a class="card outline" href="#lab">
+      <p class="muted" style="font-weight: 700">1</p>
+      <h2 class="h3">연구실 소개 및 연구분야</h2>
+      <p class="body-text">시스템 생물학과 합성 생물학, 두 연구 분야</p>
+    </a>
+    <a class="card outline" href="#undergraduate">
+      <p class="muted" style="font-weight: 700">2</p>
+      <h2 class="h3">학부생 연구실 참여 안내</h2>
+      <p class="body-text">실험생물학 1·2, 학부 인턴십, 졸업논문 절차</p>
+    </a>
+    <a class="card outline" href="#graduate">
+      <p class="muted" style="font-weight: 700">3</p>
+      <h2 class="h3">대학원 진학 관련 안내</h2>
+      <p class="body-text">연구실 생활, 졸업요건, 진학방법</p>
+    </a>
+  </nav>
+
+  <p class="body-text" style="margin-top: 32px">“재미로 해보는” 연구실 생활이 내게 잘 맞을까? <a href="https://doilovebiology.vercel.app/">doilovebiology.vercel.app</a></p>
+</section>
+
+<section class="section short gray" id="lab">
+  <div class="container">
+    <p class="eyebrow">1</p>
+    <h2>연구실 소개 및 연구분야</h2>
+    <div class="hb-text">
+      <p>우리는 시스템 생물학과 합성 생물학을 접목하여, “생명체 내에서는 무엇까지 가능한가?”라는 질문을 바탕으로 생물학적 시스템을 확장하고 재구성하는 연구를 수행하고 있습니다.</p>
+      <p>특히 아직 알려지지 않은 유전자와 기능적 모듈을 하나의 단위로 규명하여, 이를 토대로 유전체 설계의 확장성을 높이는 방법을 적용하고 있습니다. 현재까지는 주로 잘 알려진 표준화된 유전자만을 활용해 합성 생물학을 구현해왔기 때문에 유전체 설계에 한계가 있었으나, 본 연구실은 오믹스(Omics) 데이터와 머신러닝을 활용하여 새로운 기능성 유전자들을 발굴·모듈화하고, 이를 통해 합성 생물학에서 활용 가능한 새로운 생물학적 설계 원리를 탐색하고 있습니다.</p>
+      {% comment %} The handbook attached this review as a PDF. It is a published article, so the page links to it by DOI instead. {% endcomment %}
+      <p><b>읽기 권하는 국문 리뷰 논문</b> (본 연구실에서는 아래 내용을 모두 다룹니다): <a href="https://doi.org/10.7841/ksbbj.2025.40.3.214"><span lang="en">Systems and Synthetic Biology Approaches for Optimizing Microbial Cell Factories</span></a>, <span lang="en">KSBB Journal</span> 40(3), 2025.</p>
+    </div>
+
+    <div class="hb-grid2">
+      <div class="card">
+        {% include icon.html name="systems" %}
+        <h3>분야 1: 시스템 생물학 및 인공지능 기반 학습</h3>
+        <p class="body-text">시스템 생물학과 인공지능을 활용한 통합 오믹스·마이크로바이옴 분석으로 기능성 유전자·미생물 모듈을 체계적으로 발굴·데이터베이스화하여, 합성 생물학적 미생물 설계와 의료·환경 문제 해결에 기여합니다.</p>
+        <p class="body-text"><b>모듈 데이터베이스 구축:</b> 합성 생물학 분야에서 유전체 설계에 활용되는 유전자의 지식은 아직 매우 제한적입니다. 즉, 아직도 모르는 유전자와 그들의 기능이 너무 많습니다. 이에 저는 다양한 오믹스 데이터(유전체, 전사체, 대사체 등)와 머신러닝 기법을 결합하여, 방대한 기능적 모듈을 발굴·정의하고 이를 종합적으로 활용할 수 있는 데이터베이스를 구축하고 있습니다. 예를 들어, 항생제 저항성 모듈, 미생물 광범위 대사 모듈, 폴리머 폐기물(플라스틱, 해조류 등) 재활용 모듈 등, 실용적 가치가 높은 모듈들을 우선 규명한 뒤 점차 확장해나갈 계획입니다.</p>
+        <p class="body-text"><b>미생물 군집을 통한 유용 미생물 규명:</b> 미생물 군집(마이크로바이옴)의 구성과 상호작용은 숙주의 건강과 환경에 큰 영향을 미칩니다. 저는 임신, 장 건강, 노화 등에 중요한 미생물 군집뿐 아니라, 환자(치매, 대장암) 및 환경(소 분뇨, 쓰레기 매립지 등)에서 확인된 다양한 샘플을 분석하여, 유익 미생물과 그 기능성 모듈을 찾아내고 이를 응용하고 있습니다.</p>
+      </div>
+      <div class="card">
+        {% include icon.html name="synbio" %}
+        <h3>분야 2: 합성 생물학을 통한 미생물 유전체 재설계</h3>
+        <p class="body-text">모듈형 게놈 설계와 인공진화를 결합해 원하는 기능 유전자를 자유롭게 조합·교체함으로써, 생산·의료·탄소 자원화 등 다양한 응용에 최적화된 차세대 맞춤형 미생물을 생성합니다.</p>
+        <p class="body-text"><b>모듈 기반 유전체 설계:</b> 기존 유전체 설계는 제약이 많은 단일 유전자 위주로 이루어졌으나, 센서, 프로세서, 액추에이터를 모두 포함한 모듈 단위로 설계하면 확장성과 예측 가능성이 크게 향상됩니다. 이를 통해 인공적으로 필요한 유전체를 손쉽게 디자인하고, 실제적으로 활용 가능한 지능형 치료 미생물이나 폴리머 폐기물 재활용 플랫폼, 고효율 이산화탄소 고정미생물 등을 개발하고 있습니다. 단기적으로는 인공 모듈 기반 유전체의 10% 설계를 달성하여, 합성 생물학 분야에서 활용 가능한 확장형 게놈 설계 사례를 시범 구축할 계획입니다.</p>
+        <p class="body-text"><b>유전체 인공진화:</b> 자연계에 존재하는 대부분의 미생물(약 99%)은 배양이 어려워, 그 유전적 다양성을 제대로 활용하기 쉽지 않습니다. 본 연구실은 환경으로부터 얻은 다양한 DNA를 유전체에 도입·재조합하여, 유전체 설계에 사용할 수 있는 유전 자원을 획기적으로 확대하고 있습니다. 이를 통해 향후 전체 게놈의 약 10% 수준을 외부 DNA로 대체·재설계한 진화된 ‘키메라’ 게놈을 구현하는 것을 단기 목표로 삼고 있습니다.</p>
+      </div>
+    </div>
+    <p class="body-text" style="margin-top: 24px">연구 내용을 그림으로 보려면 <a href="{{ '/research/' | relative_url }}" lang="en">Research</a> 페이지를 참고하세요.</p>
+  </div>
+</section>
+
+<section class="section short" id="undergraduate">
+  <div class="container">
+    <p class="eyebrow">2</p>
+    <h2>학부생 연구실 참여 안내</h2>
+    <p class="hb-quote">그냥 이곳 저곳에서 들은 것과 자신이 경험하는 것은 매우 큰 차이가 있습니다. <em>남들은 딱복이 별로라고 하지만, 전 그 진중한듯한 식감과 향이 더 좋았거든요.</em> 본 연구실 <b>대학원 진학을 계획하고 있다면, 학부 연구실 참여를 권장합니다.</b> 최소 6개월 이상 연구실에서 직접 연구를 경험해 보시기 바랍니다. 생각으로 그리던 것과 실제 과정은 확연히 다를 가능성이 높습니다.</p>
+
+    <h3 class="hb-h3">실험생물학 1, 2 교과목 수강 (생물학과)</h3>
+    <div class="table-wrap">
+      <table class="stack">
+        <tbody>
+          <tr><th scope="row">대상</th><td>생물학과 3–4학년에 걸쳐 순차적으로 듣는 필수 연구·논문 과목</td></tr>
+          <tr><th scope="row">기간</th><td>1년</td></tr>
+          <tr><th scope="row">주의</th><td>수강 전에는 반드시 연구지도교수를 선정하고 ‘배정 신청서’를 제출</td></tr>
+          <tr><th scope="row">인원</th><td>교수당 지도 학생 수는 연 3명으로 제한됨. (따라서 학부인턴십 학생 우선배정, 남은 TO는 선착순. 문의 시기는 1학기~여름방학 전)</td></tr>
+          <tr><th scope="row">내용</th><td>주어진 작은 프로젝트 실험 및 분석</td></tr>
+          <tr><th scope="row">결과물</th><td>6월 말 포스터 발표, 12월 말에 졸업논문으로 연계</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="hb-h3">학부인턴십 (타과 학생 포함)</h3>
+    <div class="table-wrap">
+      <table class="stack">
+        <tbody>
+          <tr><th scope="row">대상</th><td>대학원 진학에 관심 있는 3학년~4학년</td></tr>
+          <tr><th scope="row">인원</th><td>매 시기 연구실 사정에 따라 다름</td></tr>
+          <tr><th scope="row">내용</th><td>주어진 작은 프로젝트 실험 및 분석</td></tr>
+          <tr><th scope="row">결과물</th><td>12월 말에 졸업논문으로 연계(복수전공 등으로 가능 시), 혹은 SCI 논문, 학회 포스터 발표 등 (희망 시)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="hb-h3" id="thesis">실험생물학 1·2 수강 및 졸업논문 절차</h3>
+    <p class="body-text" style="margin-bottom: 20px">자세한 사항은 학과 <a href="https://biology.jnu.ac.kr/biology/18020/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGYmlvbG9neSUyRjIxMTMlMkY5Mjc2ODAlMkZhcnRjbFZpZXcuZG8lM0Y%3D">공지사항</a> 및 학과 사무실 문의 (2023학년도 1학기부터 적용)</p>
+    <div class="table-wrap">
+      <table class="stack">
+        <tbody>
+          <tr><th scope="row">1. 수강 대상</th><td>생물학과 <b>3학년 1학기까지</b> 이수한 학생</td></tr>
+          <tr><th scope="row">2. 권장 이수 시기</th><td><b>실험생물학 1</b> → 3학년 2학기<br><b>실험생물학 2</b> → 4학년 1학기</td></tr>
+          <tr><th scope="row">3. 졸업논문 일정</th><td>두 과목 이수 후
+            <ol class="hb-list"><li>졸업논문 <b>포스터 발표 (6월 말)</b></li><li>논문 <b>원문 제출 (12월 말)</b></li></ol></td></tr>
+          <tr><th scope="row">4. 연구지도교수 배정 절차</th><td>
+            <ol class="hb-list"><li><b>수강신청 전</b>(매년 2월·8월) 지도교수와 면담 후 ‘연구지도교수 배정 신청서’ 학과 제출 → 미제출 시 수강 불가</li><li>학기 중 또는 1월·7월까지 지도교수 미확정 시 학과에 문의</li><li>배정되지 않을 경우 학과장 자동 배정</li></ol></td></tr>
+          <tr><th scope="row">5. 지도 가능 인원</th><td>교수 1인당 최대 3명/년<br>추가 지도는 교수와 협의하여 가능</td></tr>
+          <tr><th scope="row">6. 지도교수 변경</th><td>학과실과 사전 협의 후 진행</td></tr>
+          <tr><th scope="row">7. 정기 안내</th><td>매년 1월·7월 학과 홈페이지 공지 &amp; 문자 발송<br>매 학기 반드시 홈페이지 확인</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section short gray" id="graduate">
+  <div class="container">
+    <p class="eyebrow">3</p>
+    <h2>대학원 진학 관련 안내</h2>
+    <p class="hb-quote">저희 연구실은 연구분야 특성상 <b>Wet Lab</b> (실험)과 <b>Dry Lab</b> (데이터 분석) 역량을 모두 갖춘 융합 인재를 양성하고 있습니다. 우리는 그래야만 생명체를 분석하고 재설계하는 역량을 갖출 수 있다고 믿습니다. 이를 통해 여러분이 <b>세계 어디서든 통하는 전문가</b>로 성장할 수 있도록 돕는 것이 우리의 목표입니다.</p>
+
+    <div class="hb-grid2">
+      <div class="card">
+        <h3>왜 시간과 노력이 많이 들까요?</h3>
+        <ol class="hb-list body-text">
+          <li><b>멀티오믹스(Multi-omics) 연구</b></li>
+          <li><b>DBTL 합성생물학 전주기 연구:</b> 실험 설계·수행 → 바이오인포매틱스/머신러닝 데이터 분석 → 논문 작성까지 단계별로 그리고 전주기로 체계적인 트레이닝이 필요합니다.</li>
+          <li><b>경쟁력 확보:</b> 해외 학회 발표·공동연구 참여 기회를 통해 글로벌 기준에 부합하는 연구 경험을 쌓습니다. 그래야 살아 남습니다.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>예상되는 연구실 생활</h3>
+        <ol class="hb-list body-text">
+          <li><b>충분한 시간 투자:</b> 평균적으로 주 70 시간 내외의 연구·학습이 필요합니다.</li>
+          <li><b>꾸준한 학습:</b> 새로운 기술·지식을 즐겁게 받아들일 열린 마음이 중요합니다.</li>
+          <li><b>팀워크와 책임감:</b> 함께 성장하기 위해 서로의 배움과 시간을 존중해 주세요.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>최소 졸업요건</h3>
+        <ul class="hb-list body-text">
+          <li><b>석사:</b> SCI 1편 이상</li>
+          <li><b>박사:</b> SCI 4편 이상 (혹은 JIF 총합 20 이상)</li>
+          <li><b>석박사통합:</b> SCI 4편 이상 (혹은 JIF 총합 20 이상)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>진학방법</h3>
+        <ol class="hb-list body-text">
+          <li>실험생물학 → 대학원 진학 (석사, 학석사, 혹은 석박사)</li>
+          <li>학부인턴십 → 대학원 진학 (석사, 학석사, 혹은 석박사)</li>
+          <li>학사/석사연구원 → 대학원 진학 (석사, 박사, 석박사)</li>
+          <li>사전 컨택 (CV 나 자기소개서 첨부) → 대학원 진학 (석사, 박사, 석박사)</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section short">
+  <div class="container banner">
+    <div>
+      <h2>지원 방법</h2>
+      <p>지원 절차와 연락처, 찾아오는 길은 <span lang="en">Join the lab</span> 페이지에 있습니다.</p>
+    </div>
+    <a class="btn" href="{{ '/join/' | relative_url }}#apply" lang="en">How to apply</a>
+  </div>
+</section>

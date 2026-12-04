@@ -1,0 +1,248 @@
+{%- comment -%}
+Line drawings used in the Research figures and on the Home cards. Each one moves a little.
+Usage: {% include icon.html name="systems" %}
+
+Every drawing is a 96 x 96 square (48 x 48 for the five small omics icons). Colors, line weight and motion come
+from ".ico" in assets/css/style.css, through these classes on a shape:
+
+  Looks
+  l   pale blue fill          sa    blue line
+  w   white fill              thin  thinner line
+  a   blue fill               q     quiet (faint) line
+  k   solid navy, no line     dash  dashed line
+  b   solid blue, no line     blk   thick ring cut into blocks (set stroke-dasharray on the shape)
+  ns  no outline              tube-o + tube-i   a tube: draw the same path twice, tube-o first
+
+  Motion (all of it stops when the visitor's device asks for reduced motion)
+  d1 d2 d3 d5 d8   that many blue dots travelling along a path; the path needs pathLength="100"
+  m-spin           turns around its own center; add "vc" to turn around the center of the drawing, "rev" to reverse
+  m-pulse          fades in and out
+  m-bob            floats up and down a little
+  m-slide          slides sideways by --x and jumps back (waves: slide by one wavelength, inside a clip-path)
+  m-scan           slides sideways by --x and comes back
+  m-draw           the line draws itself; needs pathLength="100"
+  m-rise           rises by --y while fading (bubbles)
+  Pace and offset: style="--t: 4s; --d: -1s" on the shape. Use negative offsets so shapes start out of step.
+
+Shapes without a class are navy outlines with no fill. Later shapes cover earlier ones.
+A clip-path id must be unique on the page, so use each of those drawings once per page.
+{%- endcomment -%}
+{%- assign small = "genome,transcriptome,translatome,proteome,metabolome" | split: "," -%}
+{%- if small contains include.name -%}
+<svg class="ico sm" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+{%- else -%}
+<svg class="ico" viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+{%- endif -%}
+{%- case include.name -%}
+
+{%- comment -%} The three foundations {%- endcomment -%}
+{%- when "systems" -%}
+  <circle cx="48" cy="48" r="41"/>
+  <path class="sa thin m-spin vc" style="--t: 70s" d="M48 25L48 20M51.99 25.35L53.38 17.47M55.87 26.39L59.63 16.05M59.5 28.08L63 22.02M62.78 30.38L65.36 27.32M65.62 33.22L70.22 29.36M67.92 36.5L75.71 32M69.61 40.13L80.89 36.03M70.65 44.01L78.53 42.62M71 48L76 48M70.65 51.99L73.61 52.51M69.61 55.87L75.25 57.92M67.92 59.5L76.58 64.5M65.62 62.78L70.98 67.28M62.78 65.62L65.36 68.68M59.5 67.92L63.5 74.85M55.87 69.61L59.63 79.95M51.99 70.65L53.04 76.56M48 71L48 76M44.01 70.65L42.44 79.51M40.13 69.61L36.03 80.89M36.5 67.92L33 73.98M33.22 65.62L30.64 68.68M30.38 62.78L25.78 66.64M28.08 59.5L21.15 63.5M26.39 55.87L16.99 59.29M25.35 51.99L20.43 52.86M25 48L22 48M25.35 44.01L18.46 42.79M26.39 40.13L17.93 37.06M28.08 36.5L18.56 31M30.38 33.22L25.78 29.36M33.22 30.38L30.64 27.32M36.5 28.08L32.5 21.15M40.13 26.39L36.71 16.99M44.01 25.35L42.96 19.44"/>
+  <circle class="blk m-spin rev" style="--t: 40s" cx="48" cy="48" r="15" stroke-dasharray="15 6 8 6 21 7 11 20.25"/>
+  <circle class="k" cx="48" cy="48" r="3"/>
+{%- when "ai" -%}
+  <path class="thin q" d="M16 28L48 18M16 28L48 38M16 28L48 58M16 28L48 78M16 48L48 18M16 48L48 38M16 48L48 58M16 48L48 78M16 68L48 18M16 68L48 38M16 68L48 58M16 68L48 78M48 18L80 38M48 18L80 58M48 38L80 38M48 38L80 58M48 58L80 38M48 58L80 58M48 78L80 38M48 78L80 58"/>
+  <path class="d1" style="--t: 2.6s" pathLength="100" d="M16 28L48 38"/>
+  <path class="d1" style="--t: 3.2s; --d: -1.1s" pathLength="100" d="M16 48L48 18"/>
+  <path class="d1" style="--t: 2.9s; --d: -2s" pathLength="100" d="M16 68L48 58"/>
+  <path class="d1" style="--t: 3.5s; --d: -0.6s" pathLength="100" d="M16 48L48 78"/>
+  <path class="d1" style="--t: 2.6s; --d: -1.3s" pathLength="100" d="M48 38L80 38"/>
+  <path class="d1" style="--t: 3.2s; --d: -2.4s" pathLength="100" d="M48 18L80 38"/>
+  <path class="d1" style="--t: 2.9s; --d: -0.4s" pathLength="100" d="M48 58L80 58"/>
+  <path class="d1" style="--t: 3.5s; --d: -1.9s" pathLength="100" d="M48 78L80 58"/>
+  <circle class="l" cx="16" cy="28" r="6.5"/><circle class="l" cx="16" cy="48" r="6.5"/><circle class="l" cx="16" cy="68" r="6.5"/>
+  <circle class="w" cx="48" cy="18" r="6.5"/><circle class="w" cx="48" cy="38" r="6.5"/><circle class="w" cx="48" cy="58" r="6.5"/><circle class="w" cx="48" cy="78" r="6.5"/>
+  <circle class="b m-pulse" style="--d: -0.2s" cx="48" cy="18" r="2.8"/><circle class="b m-pulse" style="--d: -1s" cx="48" cy="38" r="2.8"/><circle class="b m-pulse" style="--d: -1.8s" cx="48" cy="58" r="2.8"/><circle class="b m-pulse" style="--d: -2.6s" cx="48" cy="78" r="2.8"/>
+  <circle class="a" cx="80" cy="38" r="6.5"/><circle class="a" cx="80" cy="58" r="6.5"/>
+{%- when "synbio" -%}
+  <clipPath id="ic-synbio"><rect x="6" y="16" width="84" height="64"/></clipPath>
+  <g clip-path="url(#ic-synbio)"><g class="m-slide" style="--x: 32px; --t: 7s">
+    <path class="thin q" d="M-22 39.5v17M-18 36v24M-14 39.5v17M-6 39.5v17M-2 36v24M2 39.5v17M10 39.5v17M14 36v24M18 39.5v17M26 39.5v17M30 36v24M34 39.5v17M42 39.5v17M46 36v24M50 39.5v17M58 39.5v17M62 36v24M66 39.5v17M74 39.5v17M78 36v24M82 39.5v17M90 39.5v17M94 36v24M98 39.5v17"/>
+    <path class="sa" d="M-26 48q8 28 16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0"/>
+    <path d="M-26 48q8-28 16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0"/>
+  </g></g>
+  <circle class="sa thin dash m-spin" style="--t: 26s" cx="48" cy="48" r="23"/>
+  <path class="sa" d="M48 19v8M48 69v8"/>
+
+{%- comment -%} Inside the engineered cell {%- endcomment -%}
+{%- when "sensor" -%}
+  <path class="l ns" d="M50 8h8v80h-8z"/>
+  <path d="M50 8v80M58 8v80"/>
+  <path class="d2" style="--t: 3s" pathLength="100" d="M6 20Q22 30 31 43"/>
+  <path class="d2" style="--t: 2.4s; --d: -0.8s" pathLength="100" d="M4 48H28"/>
+  <path class="d2" style="--t: 3.4s; --d: -1.6s" pathLength="100" d="M6 76Q22 66 31 53"/>
+  <path class="w" d="M42 41h24a7 7 0 0 1 0 14H42z"/>
+  <path d="M42 41c-7 0-11-4-12-10M42 55c-7 0-11 4-12 10"/>
+  <path class="sa m-pulse" style="--d: -0.4s" d="M79 38q7 10 0 20"/>
+  <path class="sa m-pulse" style="--d: -1s" d="M86 31q11 17 0 34"/>
+{%- when "transducer" -%}
+  <path d="M6 36h30M6 60h30M72 48h18"/>
+  <path class="l" d="M36 24h12a24 24 0 0 1 0 48H36z"/>
+  <path class="d2" style="--t: 2.8s" pathLength="100" d="M6 36h28"/>
+  <path class="d2" style="--t: 2.8s; --d: -0.7s" pathLength="100" d="M6 60h28"/>
+  <path class="d2" style="--t: 2.8s; --d: -1.4s" pathLength="100" d="M73 48h17"/>
+  <circle class="b m-pulse" style="--t: 2.8s" cx="52" cy="48" r="5"/>
+  <circle cx="52" cy="48" r="9"/>
+{%- when "actuator" -%}
+  <path class="thin q" d="M44 48H74M41 38Q54 24 73 21M41 58Q54 72 73 75"/>
+  <path class="d2" style="--t: 2.6s" pathLength="100" d="M44 48H74"/>
+  <path class="d2" style="--t: 3.1s; --d: -0.9s" pathLength="100" d="M41 38Q54 24 73 21"/>
+  <path class="d2" style="--t: 3.1s; --d: -1.9s" pathLength="100" d="M41 58Q54 72 73 75"/>
+  <circle class="sa thin dash m-spin" style="--t: 18s" cx="26" cy="48" r="21"/>
+  <circle class="l" cx="26" cy="48" r="14"/>
+  <path d="M20 53V44h9M26 40.500l4 3.500-4 3.500"/>
+  <path class="w" d="M88.5 20L84.75 26.5L77.25 26.5L73.5 20L77.25 13.5L84.75 13.5z"/><path class="w" d="M90.5 48L86.75 54.5L79.25 54.5L75.5 48L79.25 41.5L86.75 41.5z"/><path class="w" d="M88.5 76L84.75 82.5L77.25 82.5L73.5 76L77.25 69.5L84.75 69.5z"/>
+  <path class="b m-pulse" style="--d: -0.6s" d="M88.5 20L84.75 26.5L77.25 26.5L73.5 20L77.25 13.5L84.75 13.5z"/><path class="b m-pulse" style="--d: -1.6s" d="M90.5 48L86.75 54.5L79.25 54.5L75.5 48L79.25 41.5L86.75 41.5z"/><path class="b m-pulse" style="--d: -2.6s" d="M88.5 76L84.75 82.5L77.25 82.5L73.5 76L77.25 69.5L84.75 69.5z"/>
+  <path d="M88.5 20L84.75 26.5L77.25 26.5L73.5 20L77.25 13.5L84.75 13.5z"/><path d="M90.5 48L86.75 54.5L79.25 54.5L75.5 48L79.25 41.5L86.75 41.5z"/><path d="M88.5 76L84.75 82.5L77.25 82.5L73.5 76L77.25 69.5L84.75 69.5z"/>
+
+{%- comment -%} Applications {%- endcomment -%}
+{%- when "env" -%}
+  <path class="d3" style="--t: 3.6s" pathLength="100" d="M28 40Q26 64 50 74"/>
+  <g class="m-bob">
+    <path d="M10 18L38 32"/>
+    <circle class="w" cx="10" cy="18" r="5.500"/><circle class="a" cx="24" cy="25" r="6.500"/><circle class="w" cx="38" cy="32" r="5.500"/>
+  </g>
+  <path class="l" d="M44 88C38 62 54 44 88 44C90 74 72 92 44 88Z"/>
+  <path class="thin" d="M44 88L78 54M55 77l1.500-12M55 77l12 1.500M65 67l1.500-11M65 67l11 1.500"/>
+{%- when "cancer" -%}
+  <circle class="sa thin dash m-spin" style="--t: 32s" cx="48" cy="48" r="36"/>
+  <path d="M48 4v10M48 82v10M4 48h10M82 48h10"/>
+  <circle class="l" cx="39" cy="41" r="11"/><circle class="l" cx="56" cy="39" r="10"/><circle class="l" cx="58" cy="56" r="11"/><circle class="l" cx="41" cy="58" r="10"/>
+  <circle class="w" cx="48" cy="48" r="8.500"/>
+  <circle class="b m-pulse" style="--t: 2.4s" cx="48" cy="48" r="5"/>
+  <path class="d2" style="--t: 3s" pathLength="100" d="M12 12L33 33"/>
+  <path class="d2" style="--t: 3s; --d: -1.5s" pathLength="100" d="M84 84L64 64"/>
+{%- when "probiotic" -%}
+  <path class="tube-o" d="M8 26H64a11 11 0 0 1 0 22H32a11 11 0 0 0 0 22H88"/>
+  <path class="tube-i" d="M7 26H64a11 11 0 0 1 0 22H32a11 11 0 0 0 0 22H89"/>
+  <path class="d5" style="--t: 9s" pathLength="100" d="M6 26H64a11 11 0 0 1 0 22H32a11 11 0 0 0 0 22H90"/>
+  <path class="d5" style="--t: 9s; --d: -0.9s; stroke: var(--navy); stroke-width: 3" pathLength="100" d="M6 26H64a11 11 0 0 1 0 22H32a11 11 0 0 0 0 22H90"/>
+{%- when "microbiome" -%}
+  <path class="d2" style="--t: 4s; stroke-width: 3.400" pathLength="100" d="M44 34Q54 44 60 58"/>
+  <path class="d2" style="--t: 4.6s; --d: -1.2s; stroke-width: 3.400" pathLength="100" d="M56 66Q44 70 36 76"/>
+  <g class="m-bob" style="--t: 3.6s"><rect class="l" x="10" y="20" width="38" height="17" rx="8.500" transform="rotate(-20 29 28.500)"/></g>
+  <g class="m-bob" style="--t: 4.4s; --d: -1.5s"><circle class="w" cx="66" cy="16" r="6.500"/><circle class="w" cx="78" cy="23" r="6.500"/><circle class="w" cx="71" cy="35" r="6.500"/></g>
+  <g class="m-bob" style="--t: 4s; --d: -2.4s"><rect class="a" x="52" y="56" width="34" height="15" rx="7.500" transform="rotate(16 69 63.500)"/></g>
+  <g class="m-bob" style="--t: 4.8s; --d: -0.8s"><path class="tube-o" style="stroke-linecap: round" d="M14 84q12-18 28-9"/><path class="tube-i" style="stroke-linecap: round" d="M14 84q12-18 28-9"/></g>
+{%- when "factory" -%}
+  <path class="w" d="M38 12v22L16 74a7 7 0 0 0 6 11h44a7 7 0 0 0 6-11L50 34V12"/>
+  <path class="l" d="M24.800 58h38.400L72 74a7 7 0 0 1-6 11H22a7 7 0 0 1-6-11z"/>
+  <path d="M34 12h20"/>
+  <circle class="w thin m-rise" style="--y: -18px; --t: 3s" cx="34" cy="78" r="2.600"/>
+  <circle class="w thin m-rise" style="--y: -20px; --t: 3.6s; --d: -1.2s" cx="45" cy="79" r="3.200"/>
+  <circle class="w thin m-rise" style="--y: -17px; --t: 2.8s; --d: -2s" cx="55" cy="77" r="2.200"/>
+  <g class="m-spin" style="--t: 14s">
+    <circle class="blk" style="stroke: var(--navy)" cx="78" cy="24" r="11" stroke-dasharray="4.320 4.320"/>
+    <circle class="l" cx="78" cy="24" r="8.500"/>
+    <circle class="w" cx="78" cy="24" r="3"/>
+  </g>
+
+{%- comment -%} Omics layers (small) {%- endcomment -%}
+{%- when "genome" -%}
+  <circle cx="24" cy="24" r="18"/>
+  <circle class="blk m-spin" style="--t: 30s" cx="24" cy="24" r="11" stroke-dasharray="12 5 7 9 16 5 6 9.115"/>
+{%- when "transcriptome" -%}
+  <path class="sa m-draw" style="--t: 4.5s" pathLength="100" d="M7 12q4.500-8 9 0t9 0t9 0t9 0"/>
+  <path class="m-draw" style="--t: 4.5s; --d: -1.5s" pathLength="100" d="M11 25q4.500-8 9 0t9 0t9 0"/>
+  <path class="sa m-draw" style="--t: 4.5s; --d: -3s" pathLength="100" d="M7 38q4.500-8 9 0t9 0t9 0t9 0"/>
+  <circle class="k" cx="7" cy="12" r="2.200"/><circle class="k" cx="11" cy="25" r="2.200"/><circle class="k" cx="7" cy="38" r="2.200"/>
+{%- when "translatome" -%}
+  <path d="M3 33h42"/>
+  <g class="m-scan" style="--x: 12px; --t: 3.6s">
+    <path class="d3" style="--t: 3s; stroke-width: 3" pathLength="100" d="M24 13Q28 4 38 5"/>
+    <ellipse class="l" cx="17" cy="21" rx="11" ry="9"/>
+    <ellipse class="w" cx="17" cy="34" rx="9" ry="4.500"/>
+  </g>
+{%- when "proteome" -%}
+  <path d="M8 14C20 4 34 8 34 18S16 22 16 30S30 42 42 34"/>
+  <path class="d8" style="--t: 14s" pathLength="100" d="M8 14C20 4 34 8 34 18S16 22 16 30S30 42 42 34"/>
+{%- when "metabolome" -%}
+  <path class="thin" d="M32.660 20L40 15.500M15.340 30L8 34.500M24 35v7"/>
+  <path class="l" d="M24 15l8.660 5v10L24 35l-8.660-5V20z"/>
+  <path class="thin" d="M18.800 22v6M25.600 18.700l4.200 2.400"/>
+  <circle class="a m-pulse" cx="41.500" cy="14.500" r="3.200"/><circle class="a m-pulse" style="--d: -1.5s" cx="6.500" cy="35.500" r="3.200"/><circle class="w" cx="24" cy="44" r="2.600"/>
+
+{%- comment -%} Data and models {%- endcomment -%}
+{%- when "compendium" -%}
+  <path class="d2" style="--t: 2.6s" pathLength="100" d="M48 2v20"/>
+  <g class="m-bob" style="--t: 3.6s; --d: -2.4s"><path class="w" d="M48 55L84 69L48 83L12 69Z"/></g>
+  <g class="m-bob" style="--t: 3.6s; --d: -1.2s"><path class="w" d="M48 40L84 54L48 68L12 54Z"/></g>
+  <g class="m-bob" style="--t: 3.6s"><path class="l" d="M48 25L84 39L48 53L12 39Z"/><path class="thin sa" d="M30 32l18 7M39 28.500l18 7M48 25l18 7" style="stroke-dasharray: 0 6; stroke-width: 3.200"/></g>
+{%- when "model" -%}
+  <rect class="w" x="5" y="20" width="86" height="56" rx="28"/>
+  <path class="thin q" d="M22 48L40 34M22 48L40 62M40 34h18M40 62h18M40 34l18 28M58 34l16 14M58 62l16-14"/>
+  <path class="d3" style="--t: 4s" pathLength="100" d="M22 48L40 34H58L74 48"/>
+  <path class="d3" style="--t: 5s; --d: -1.7s" pathLength="100" d="M22 48L40 62H58L74 48"/>
+  <circle class="a" cx="22" cy="48" r="5"/><circle class="w" cx="40" cy="34" r="5"/><circle class="w" cx="40" cy="62" r="5"/>
+  <circle class="w" cx="58" cy="34" r="5"/><circle class="w" cx="58" cy="62" r="5"/><circle class="a" cx="74" cy="48" r="5"/>
+{%- when "heatmap" -%}
+  <rect class="w" x="6" y="6" width="84" height="84" rx="10"/>
+  <path class="l ns" d="M16.3 13.8h6.6a2.5 2.5 0 0 1 2.5 2.5v6.6a2.5 2.5 0 0 1-2.5 2.5h-6.6a2.5 2.5 0 0 1-2.5-2.5v-6.6a2.5 2.5 0 0 1 2.5-2.5zM30.4 13.8h6.6a2.5 2.5 0 0 1 2.5 2.5v6.6a2.5 2.5 0 0 1-2.5 2.5h-6.6a2.5 2.5 0 0 1-2.5-2.5v-6.6a2.5 2.5 0 0 1 2.5-2.5zM44.5 13.8h6.6a2.5 2.5 0 0 1 2.5 2.5v6.6a2.5 2.5 0 0 1-2.5 2.5h-6.6a2.5 2.5 0 0 1-2.5-2.5v-6.6a2.5 2.5 0 0 1 2.5-2.5zM58.6 13.8h6.6a2.5 2.5 0 0 1 2.5 2.5v6.6a2.5 2.5 0 0 1-2.5 2.5h-6.6a2.5 2.5 0 0 1-2.5-2.5v-6.6a2.5 2.5 0 0 1 2.5-2.5zM72.7 13.8h6.6a2.5 2.5 0 0 1 2.5 2.5v6.6a2.5 2.5 0 0 1-2.5 2.5h-6.6a2.5 2.5 0 0 1-2.5-2.5v-6.6a2.5 2.5 0 0 1 2.5-2.5zM16.3 27.9h6.6a2.5 2.5 0 0 1 2.5 2.5v6.6a2.5 2.5 0 0 1-2.5 2.5h-6.6a2.5 2.5 0 0 1-2.5-2.5v-6.6a2.5 2.5 0 0 1 2.5-2.5zM30.4 27.9h6.6a2.5 2.5 0 0 1 2.5 2.5v6.6a2.5 2.5 0 0 1-2.5 2.5h-6.6a2.5 2.5 0 0 1-2.5-2.5v-6.6a2.5 2.5 0 0 1 2.5-2.5zM44.5 27.9h6.6a2.5 2.5 0 0 1 2.5 2.5v6.6a2.5 2.5 0 0 1-2.5 2.5h-6.6a2.5 2.5 0 0 1-2.5-2.5v-6.6a2.5 2.5 0 0 1 2.5-2.5zM58.6 27.9h6.6a2.5 2.5 0 0 1 2.5 2.5v6.6a2.5 2.5 0 0 1-2.5 2.5h-6.6a2.5 2.5 0 0 1-2.5-2.5v-6.6a2.5 2.5 0 0 1 2.5-2.5zM72.7 27.9h6.6a2.5 2.5 0 0 1 2.5 2.5v6.6a2.5 2.5 0 0 1-2.5 2.5h-6.6a2.5 2.5 0 0 1-2.5-2.5v-6.6a2.5 2.5 0 0 1 2.5-2.5zM16.3 42h6.6a2.5 2.5 0 0 1 2.5 2.5v6.6a2.5 2.5 0 0 1-2.5 2.5h-6.6a2.5 2.5 0 0 1-2.5-2.5v-6.6a2.5 2.5 0 0 1 2.5-2.5zM30.4 42h6.6a2.5 2.5 0 0 1 2.5 2.5v6.6a2.5 2.5 0 0 1-2.5 2.5h-6.6a2.5 2.5 0 0 1-2.5-2.5v-6.6a2.5 2.5 0 0 1 2.5-2.5zM44.5 42h6.6a2.5 2.5 0 0 1 2.5 2.5v6.6a2.5 2.5 0 0 1-2.5 2.5h-6.6a2.5 2.5 0 0 1-2.5-2.5v-6.6a2.5 2.5 0 0 1 2.5-2.5zM58.6 42h6.6a2.5 2.5 0 0 1 2.5 2.5v6.6a2.5 2.5 0 0 1-2.5 2.5h-6.6a2.5 2.5 0 0 1-2.5-2.5v-6.6a2.5 2.5 0 0 1 2.5-2.5zM72.7 42h6.6a2.5 2.5 0 0 1 2.5 2.5v6.6a2.5 2.5 0 0 1-2.5 2.5h-6.6a2.5 2.5 0 0 1-2.5-2.5v-6.6a2.5 2.5 0 0 1 2.5-2.5zM16.3 56.1h6.6a2.5 2.5 0 0 1 2.5 2.5v6.6a2.5 2.5 0 0 1-2.5 2.5h-6.6a2.5 2.5 0 0 1-2.5-2.5v-6.6a2.5 2.5 0 0 1 2.5-2.5zM30.4 56.1h6.6a2.5 2.5 0 0 1 2.5 2.5v6.6a2.5 2.5 0 0 1-2.5 2.5h-6.6a2.5 2.5 0 0 1-2.5-2.5v-6.6a2.5 2.5 0 0 1 2.5-2.5zM44.5 56.1h6.6a2.5 2.5 0 0 1 2.5 2.5v6.6a2.5 2.5 0 0 1-2.5 2.5h-6.6a2.5 2.5 0 0 1-2.5-2.5v-6.6a2.5 2.5 0 0 1 2.5-2.5zM58.6 56.1h6.6a2.5 2.5 0 0 1 2.5 2.5v6.6a2.5 2.5 0 0 1-2.5 2.5h-6.6a2.5 2.5 0 0 1-2.5-2.5v-6.6a2.5 2.5 0 0 1 2.5-2.5zM72.7 56.1h6.6a2.5 2.5 0 0 1 2.5 2.5v6.6a2.5 2.5 0 0 1-2.5 2.5h-6.6a2.5 2.5 0 0 1-2.5-2.5v-6.6a2.5 2.5 0 0 1 2.5-2.5zM16.3 70.2h6.6a2.5 2.5 0 0 1 2.5 2.5v6.6a2.5 2.5 0 0 1-2.5 2.5h-6.6a2.5 2.5 0 0 1-2.5-2.5v-6.6a2.5 2.5 0 0 1 2.5-2.5zM30.4 70.2h6.6a2.5 2.5 0 0 1 2.5 2.5v6.6a2.5 2.5 0 0 1-2.5 2.5h-6.6a2.5 2.5 0 0 1-2.5-2.5v-6.6a2.5 2.5 0 0 1 2.5-2.5zM44.5 70.2h6.6a2.5 2.5 0 0 1 2.5 2.5v6.6a2.5 2.5 0 0 1-2.5 2.5h-6.6a2.5 2.5 0 0 1-2.5-2.5v-6.6a2.5 2.5 0 0 1 2.5-2.5zM58.6 70.2h6.6a2.5 2.5 0 0 1 2.5 2.5v6.6a2.5 2.5 0 0 1-2.5 2.5h-6.6a2.5 2.5 0 0 1-2.5-2.5v-6.6a2.5 2.5 0 0 1 2.5-2.5zM72.7 70.2h6.6a2.5 2.5 0 0 1 2.5 2.5v6.6a2.5 2.5 0 0 1-2.5 2.5h-6.6a2.5 2.5 0 0 1-2.5-2.5v-6.6a2.5 2.5 0 0 1 2.5-2.5z"/>
+  <rect class="b m-pulse" style="--d: 0s" x="13.8" y="13.8" width="11.6" height="11.6" rx="2.5"/><rect class="b m-pulse" style="--d: -0.9s" x="42" y="13.8" width="11.6" height="11.6" rx="2.5"/><rect class="b m-pulse" style="--d: -0.9s" x="27.9" y="27.9" width="11.6" height="11.6" rx="2.5"/><rect class="b m-pulse" style="--d: -1.8s" x="56.1" y="27.9" width="11.6" height="11.6" rx="2.5"/><rect class="b m-pulse" style="--d: -1.8s" x="42" y="42" width="11.6" height="11.6" rx="2.5"/><rect class="b m-pulse" style="--d: -2.7s" x="70.2" y="42" width="11.6" height="11.6" rx="2.5"/><rect class="b m-pulse" style="--d: -1.35s" x="13.8" y="56.1" width="11.6" height="11.6" rx="2.5"/><rect class="b m-pulse" style="--d: -2.7s" x="56.1" y="56.1" width="11.6" height="11.6" rx="2.5"/><rect class="b m-pulse" style="--d: -2.25s" x="27.9" y="70.2" width="11.6" height="11.6" rx="2.5"/><rect class="b m-pulse" style="--d: -3.6s" x="70.2" y="70.2" width="11.6" height="11.6" rx="2.5"/>
+{%- when "ica" -%}
+  <clipPath id="ic-ica"><rect x="52" y="6" width="40" height="84"/></clipPath>
+  <path d="M5 48l4-10 4 18 4-27 4 31 4-20 4 12 3-6"/>
+  <path class="thin" d="M38 48h9M43.500 44l4 4-4 4"/>
+  <g clip-path="url(#ic-ica)">
+    <path class="sa m-slide" style="--x: 12px; --t: 2.4s" d="M40 24q3-10 6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0"/>
+    <path class="m-slide" style="--x: 24px; --t: 4.2s" d="M28 48q6-16 12 0t12 0t12 0t12 0t12 0t12 0"/>
+    <path class="sa m-slide" style="--x: 8px; --t: 1.9s" d="M44 72q2-7 4 0t4 0t4 0t4 0t4 0t4 0t4 0t4 0t4 0t4 0t4 0t4 0"/>
+  </g>
+{%- when "modules" -%}
+  <path class="thin q" d="M48 24L20 46M48 24V46M48 24L76 46"/>
+  <path class="d2" style="--t: 2.8s; stroke-width: 3.600" pathLength="100" d="M44 22L20 44"/>
+  <path class="d2" style="--t: 2.8s; --d: -0.9s; stroke-width: 3.600" pathLength="100" d="M48 24V44"/>
+  <path class="d2" style="--t: 2.8s; --d: -1.8s; stroke-width: 3.600" pathLength="100" d="M52 22L76 44"/>
+  <circle class="a" cx="48" cy="15" r="8.500"/>
+  <path class="b m-pulse" d="M8 48h17l7 7-7 7H8z"/><path class="b m-pulse" style="--d: -1s" d="M37 48h17l7 7-7 7H37z"/><path class="b m-pulse" style="--d: -2s" d="M66 48h17l7 7-7 7H66z"/>
+  <path d="M8 48h17l7 7-7 7H8z"/><path d="M37 48h17l7 7-7 7H37z"/><path d="M66 48h17l7 7-7 7H66z"/>
+  <path class="l" d="M8 72h17l7 7-7 7H8z"/><path class="l" d="M37 72h17l7 7-7 7H37z"/><path class="l" d="M66 72h17l7 7-7 7H66z"/>
+{%- when "sequence" -%}
+  <rect class="k ns" x="10" y="46" width="4" height="22" rx="2"/><rect class="b ns" x="16" y="34" width="4" height="34" rx="2"/><rect class="k ns" x="22" y="52" width="4" height="16" rx="2"/><rect class="l ns" x="28" y="40" width="4" height="28" rx="2"/><rect class="b ns" x="34" y="28" width="4" height="40" rx="2"/><rect class="k ns" x="40" y="48" width="4" height="20" rx="2"/><rect class="b ns" x="46" y="36" width="4" height="32" rx="2"/><rect class="l ns" x="52" y="54" width="4" height="14" rx="2"/><rect class="k ns" x="58" y="32" width="4" height="36" rx="2"/><rect class="b ns" x="64" y="44" width="4" height="24" rx="2"/><rect class="k ns" x="70" y="38" width="4" height="30" rx="2"/><rect class="l ns" x="76" y="50" width="4" height="18" rx="2"/><rect class="b ns" x="82" y="30" width="4" height="38" rx="2"/>
+  <path d="M5 74h86"/>
+  <g class="m-scan" style="--x: 54px; --t: 5s"><rect class="sa" x="7" y="20" width="28" height="60" rx="7"/></g>
+{%- when "seq2func" -%}
+  <path class="thin" d="M11 10v44h76"/>
+  <path class="sa m-draw" style="--t: 5s" pathLength="100" d="M15 48C30 48 34 18 48 18S64 44 84 40"/>
+  <circle class="b m-pulse" style="--t: 2.5s" cx="48" cy="18" r="4"/>
+  <path class="d2" style="--t: 2.2s; stroke-width: 3.400" pathLength="100" d="M48 74V58"/>
+  <rect class="k ns" x="11.5" y="76" width="4.6" height="9" rx="1.6"/><rect class="b ns" x="17.7" y="76" width="4.6" height="9" rx="1.6"/><rect class="k ns" x="23.9" y="76" width="4.6" height="9" rx="1.6"/><rect class="l ns" x="30.1" y="76" width="4.6" height="9" rx="1.6"/><rect class="b ns" x="36.3" y="76" width="4.6" height="9" rx="1.6"/><rect class="k ns" x="42.5" y="76" width="4.6" height="9" rx="1.6"/><rect class="b ns" x="48.7" y="76" width="4.6" height="9" rx="1.6"/><rect class="l ns" x="54.9" y="76" width="4.6" height="9" rx="1.6"/><rect class="k ns" x="61.1" y="76" width="4.6" height="9" rx="1.6"/><rect class="b ns" x="67.3" y="76" width="4.6" height="9" rx="1.6"/><rect class="k ns" x="73.5" y="76" width="4.6" height="9" rx="1.6"/><rect class="l ns" x="79.7" y="76" width="4.6" height="9" rx="1.6"/>
+
+{%- comment -%} Synthetic biology toolkit {%- endcomment -%}
+{%- when "crispr" -%}
+  <path d="M4 60h36M56 60h36M4 72h36M56 72h36"/>
+  <path class="thin q" d="M10 60v12M18 60v12M26 60v12M34 60v12M62 60v12M70 60v12M78 60v12M86 60v12"/>
+  <g class="m-bob" style="--t: 3s">
+    <path class="l" d="M27 42c0-13 9-22 22-22s20 9 20 21-9 19-21 19-21-6-21-18z"/>
+    <path class="sa" d="M35 46q4.500-8 9 0t9 0M53 46q9-1 8-12"/>
+  </g>
+  <path class="sa dash m-pulse" style="--t: 2s" d="M48 54v26"/>
+{%- when "screen" -%}
+  <rect class="w" x="5" y="17" width="86" height="62" rx="9"/>
+  <path class="thin q" d="M14 30a4 4 0 1 0 8 0a4 4 0 1 0-8 0M26 30a4 4 0 1 0 8 0a4 4 0 1 0-8 0M38 30a4 4 0 1 0 8 0a4 4 0 1 0-8 0M50 30a4 4 0 1 0 8 0a4 4 0 1 0-8 0M62 30a4 4 0 1 0 8 0a4 4 0 1 0-8 0M74 30a4 4 0 1 0 8 0a4 4 0 1 0-8 0M14 42a4 4 0 1 0 8 0a4 4 0 1 0-8 0M26 42a4 4 0 1 0 8 0a4 4 0 1 0-8 0M38 42a4 4 0 1 0 8 0a4 4 0 1 0-8 0M50 42a4 4 0 1 0 8 0a4 4 0 1 0-8 0M62 42a4 4 0 1 0 8 0a4 4 0 1 0-8 0M74 42a4 4 0 1 0 8 0a4 4 0 1 0-8 0M14 54a4 4 0 1 0 8 0a4 4 0 1 0-8 0M26 54a4 4 0 1 0 8 0a4 4 0 1 0-8 0M38 54a4 4 0 1 0 8 0a4 4 0 1 0-8 0M50 54a4 4 0 1 0 8 0a4 4 0 1 0-8 0M62 54a4 4 0 1 0 8 0a4 4 0 1 0-8 0M74 54a4 4 0 1 0 8 0a4 4 0 1 0-8 0M14 66a4 4 0 1 0 8 0a4 4 0 1 0-8 0M26 66a4 4 0 1 0 8 0a4 4 0 1 0-8 0M38 66a4 4 0 1 0 8 0a4 4 0 1 0-8 0M50 66a4 4 0 1 0 8 0a4 4 0 1 0-8 0M62 66a4 4 0 1 0 8 0a4 4 0 1 0-8 0M74 66a4 4 0 1 0 8 0a4 4 0 1 0-8 0"/>
+  <circle class="b m-pulse" style="--d: -0s" cx="30" cy="30" r="4"/><circle class="b m-pulse" style="--d: -1.3s" cx="66" cy="30" r="4"/><circle class="b m-pulse" style="--d: -0.7s" cx="42" cy="42" r="4"/><circle class="b m-pulse" style="--d: -2.2s" cx="78" cy="42" r="4"/><circle class="b m-pulse" style="--d: -1.8s" cx="18" cy="54" r="4"/><circle class="b m-pulse" style="--d: -2.9s" cx="54" cy="54" r="4"/><circle class="b m-pulse" style="--d: -2.5s" cx="30" cy="66" r="4"/><circle class="b m-pulse" style="--d: -0.4s" cx="66" cy="66" r="4"/>
+{%- when "circuit" -%}
+  <path class="thin q" d="M62 60C62 20 20 20 20 40"/>
+  <path class="d3" style="--t: 3.6s" pathLength="100" d="M62 60C62 20 20 20 20 40"/>
+  <path d="M13 40h14"/>
+  <path d="M5 68h86M15 68V52h12M23 47.500l5 4.500-5 4.500M85 68V56M80 56h10"/>
+  <path class="w" d="M33 68a6.500 6.500 0 0 1 13 0z"/>
+  <path class="l" d="M50 60h18l7 8-7 8H50z"/>
+{%- when "ale" -%}
+  <path class="thin q" d="M17 36q15.500-20 31 0M48 36q15.500-20 31 0"/>
+  <path class="d2" style="--t: 3s" pathLength="100" d="M17 36q15.500-20 31 0"/>
+  <path class="d2" style="--t: 3s; --d: -1.5s" pathLength="100" d="M48 36q15.500-20 31 0"/>
+  <path class="w" d="M14 40v8L6.6 63.6a3 3 0 0 0 2.7 4.4h15.4a3 3 0 0 0 2.7-4.4L20 48v-8"/><path class="l" d="M45 40v8L37.6 63.6a3 3 0 0 0 2.7 4.4h15.4a3 3 0 0 0 2.7-4.4L51 48v-8"/><path class="a" d="M76 40v8L68.6 63.6a3 3 0 0 0 2.7 4.4h15.4a3 3 0 0 0 2.7-4.4L82 48v-8"/>
+  <path d="M12 40h10M43 40h10M74 40h10"/>
+  <path class="sa m-draw" style="--t: 5s" pathLength="100" d="M8 90h14c8 0 8-7 16-7h10c8 0 8-7 16-7h24"/>
+{%- when "strain" -%}
+  <clipPath id="ic-strain"><rect x="71" y="30" width="24" height="36"/></clipPath>
+  <g clip-path="url(#ic-strain)"><path class="m-slide" style="--x: 12px; --t: 1.4s" d="M58 48q3-9 6 0t6 0t6 0t6 0t6 0t6 0t6 0"/></g>
+  <rect class="l" x="3" y="27" width="70" height="42" rx="21"/>
+  <rect class="w" x="8.500" y="32.500" width="59" height="31" rx="15.500"/>
+  <path class="thin" d="M17 48q3.500-10 7 0t7 0t7 0"/>
+  <circle class="thin q" cx="53" cy="48" r="7.500"/>
+  <circle class="blk m-spin" style="--t: 6s; stroke-width: 3.600" cx="53" cy="48" r="7.500" stroke-dasharray="13 34.120"/>
+{%- endcase -%}
+</svg>

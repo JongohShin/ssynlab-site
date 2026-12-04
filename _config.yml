@@ -1,0 +1,53 @@
+title: SSyn Lab
+tagline: Systems and Synthetic Biology Lab
+description: >-
+  SSyn Lab at Chonnam National University combines systems biology, synthetic biology
+  and AI to understand microbes and engineer new ones.
+url: "https://www.ssynlab.net"
+baseurl: ""
+lang: en
+timezone: Asia/Seoul
+
+# Used by jekyll-seo-tag for link previews (KakaoTalk, Slack, search results)
+logo: /assets/img/logo.png
+image: /assets/img/og-image.png
+
+lab:
+  name_en: Systems and Synthetic Biology Lab
+  department: Department of Biological Sciences
+  university: Chonnam National University
+  email: joshin@jnu.ac.kr
+  address_en: Room 422, Natural Science Building 1, Chonnam National University, 77 Yongbong-ro, Buk-gu, Gwangju 61186, Korea
+
+# News posts live in _posts/ and get clean URLs; old WordPress URLs redirect via redirect_from.
+permalink: /news/:year/:title/
+
+# GitHub Pages adds its own default theme unless told not to. That theme also writes /assets/css/style.css,
+# the same address as this site's stylesheet, so keep it switched off.
+theme: null
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+plugins:
+  - jekyll-redirect-from
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+exclude:
+  - README.md
+  - CLAUDE.md
+  - Gemfile
+  - Gemfile.lock
+  - scripts/
+  - vendor/
+  - .bundle/

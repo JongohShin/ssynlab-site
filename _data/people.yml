@@ -1,0 +1,81 @@
+# People page. Photos: 3:4 portrait JPG in assets/img/people/ (600 x 800), head and shoulders with some space
+# above the hair. Leave photo out to show initials.
+# To move someone to alumni: delete them from their group and add them under alumni with where they went.
+
+pi:
+  name: Jongoh Shin, Ph.D.
+  role: Principal Investigator
+  title: Assistant Professor, Department of Biological Sciences, Chonnam National University
+  photo: /assets/img/people/jongoh-shin.jpg
+  email: joshin@jnu.ac.kr
+  cv: /assets/files/CV_Jongoh_Shin.pdf
+  scholar: ""   # Google Scholar profile URL
+  orcid: ""     # ORCID URL
+  pubmed: ""    # PubMed author search URL
+  bio: >-
+    Jongoh studies how bacteria regulate their genomes and how to engineer them. He received
+    his B.S. in Molecular Biology from Pusan National University and his Ph.D. in Biological
+    Engineering from KAIST with Byung-Kwan Cho. He then worked as a postdoctoral researcher
+    at KAIST and in Bernhard Palsson's Systems Biology Research Group at UC San Diego, and
+    joined Chonnam National University in 2025.
+
+groups:
+  - title: Postdoctoral researcher
+    members:
+      - name: Seongmin Kim, Ph.D.
+        role: Postdoctoral researcher
+        since: Fall 2026
+        team: KAIST InnoCORE program
+        photo: /assets/img/people/seongmin-kim.jpg
+
+  - title: Graduate students
+    members:
+      - name: Namgyu Lee
+        role: M.S. student, lab manager
+        since: Spring 2026
+        team: Salmonella team
+        photo: /assets/img/people/namgyu-lee.jpg
+      - name: Jeonghee Seo
+        role: M.S. student
+        since: Spring 2026
+        team: Salmonella team
+        photo: /assets/img/people/jeonghee-seo.jpg
+      - name: Unyong Jeong
+        role: M.S. student
+        since: Fall 2026
+        team: microbial systems team
+        photo: /assets/img/people/unyong-jeong.jpg
+      - name: Seolmin Oh
+        role: M.S. student (integrated B.S. and M.S.)
+        since: Fall 2026
+        team: microbial systems team
+        photo: /assets/img/people/seolmin-oh.jpg
+
+  - title: Undergraduate researchers
+    members:
+      - name: Hyunji Kim
+        role: Undergraduate researcher (integrated B.S. and M.S.)
+        since: Fall 2025
+        team: microbial systems team
+        photo: /assets/img/people/hyunji-kim.jpg
+      - name: Chaeeun Kim
+        role: Undergraduate researcher (integrated B.S. and M.S.)
+        since: Fall 2025
+        team: microbial systems team
+        photo: /assets/img/people/chaeeun-kim.jpg
+      - name: Seojun Lee
+        role: Undergraduate researcher (integrated B.S. and M.S.)
+        since: Spring 2026
+        team: Salmonella team
+        photo: /assets/img/people/seojun-lee.jpg
+      - name: Chaerin Hong
+        role: Undergraduate researcher (integrated B.S. and M.S.)
+        since: Fall 2026
+        team: Salmonella team
+        photo: /assets/img/people/chaerin-hong.jpg
+
+# Example:
+# - name: Gildong Hong
+#   degree: M.S., 2027
+#   next: Ph.D. student, KAIST
+alumni: []

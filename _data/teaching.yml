@@ -1,0 +1,19 @@
+# Teaching page, newest semester first. "note" is optional: course code, sections.
+- term: Fall 2026
+  courses:
+    - { name: AI Biology, note: BIO8023, level: Undergraduate }
+    - { name: Environmental Science, note: CLT0086, level: General education }
+- term: Spring 2026
+  courses:
+    - { name: General Biology 1, note: "sections 2 and 12", level: General education }
+    - { name: Environmental Science, level: General education }
+    - { name: Advanced Topics in Systems Biology, level: Graduate }
+- term: Fall 2025
+  courses:
+    - { name: AI Biology, level: Undergraduate }
+    - { name: Environmental Science, level: General education }
+    - { name: Biology Laboratory 2, level: General education }
+- term: Spring 2025
+  courses:
+    - { name: General Biology 1, note: "CLT0097, section 2", level: General education }
+    - { name: Biology Laboratory 1, note: "CLT0091, sections 1, 2 and 4", level: General education }

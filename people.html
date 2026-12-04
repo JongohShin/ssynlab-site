@@ -1,0 +1,72 @@
+---
+layout: default
+title: People
+permalink: /people/
+---
+{% assign pi = site.data.people.pi %}
+<section class="container page-head" style="padding-bottom: 64px">
+  <h1>People</h1>
+</section>
+
+<section class="container pb">
+  <div class="pi">
+    <img src="{{ pi.photo | relative_url }}" alt="{{ pi.name }}" width="240" height="320">
+    <div class="about">
+      <p class="eyebrow" style="margin: 0">{{ pi.role }}</p>
+      <h2 style="margin-top: 4px">{{ pi.name }}</h2>
+      <p class="body-text" style="margin-top: 4px">{{ pi.title }}</p>
+      <p class="body-text" style="margin-top: 24px; max-width: 720px">{{ pi.bio }}</p>
+      <div class="links">
+        <a href="mailto:{{ pi.email }}">{{ pi.email }}</a>
+        {% if pi.cv and pi.cv != "" %}<a href="{{ pi.cv | relative_url }}">CV (PDF)</a>{% endif %}
+        {% if pi.scholar and pi.scholar != "" %}<a href="{{ pi.scholar }}">Google Scholar</a>{% endif %}
+        {% if pi.orcid and pi.orcid != "" %}<a href="{{ pi.orcid }}">ORCID</a>{% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section short gray">
+  <div class="container">
+    {% for g in site.data.people.groups %}
+    <h2 class="group-title">{{ g.title }}</h2>
+    <div class="members">
+      {% for m in g.members %}
+      <div class="member">
+        {% if m.photo %}
+        <img src="{{ m.photo | relative_url }}" alt="{{ m.name }}" width="300" height="400" loading="lazy">
+        {% else %}
+        {% assign parts = m.name | split: " " %}
+        <div class="initials" aria-hidden="true">{{ parts[0] | slice: 0 }}{{ parts[1] | slice: 0 }}</div>
+        {% endif %}
+        <div class="info">
+          <p class="name">{{ m.name }}</p>
+          <p class="role">{{ m.role }}</p>
+          <p class="muted">Since {{ m.since }}{% if m.team %}, {{ m.team }}{% endif %}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>Alumni</h2>
+    {% if site.data.people.alumni.size > 0 %}
+    <div class="table-wrap" style="margin-top: 24px">
+      <table class="stack">
+        <thead><tr><th scope="col">Name</th><th scope="col">In the lab</th><th scope="col">Next</th></tr></thead>
+        <tbody>
+          {% for a in site.data.people.alumni %}
+          <tr><td class="main">{{ a.name }}</td><td class="body-text">{{ a.degree }}</td><td class="body-text">{{ a.next }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p class="body-text" style="margin-top: 12px">Former members and where they went next will be listed here.</p>
+    {% endif %}
+  </div>
+</section>

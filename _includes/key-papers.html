@@ -1,0 +1,11 @@
+{% comment %} Usage: {% include key-papers.html dois="10.1073/pnas.x,10.1093/nar/y" %} {% endcomment %}
+<div class="key-papers">
+  <h3>Key papers</h3>
+  {% assign dois = include.dois | split: "," %}
+  {% for d in dois %}
+    {% assign p = site.data.publications | where: "doi", d | first %}
+    {% if p %}
+    <a href="https://doi.org/{{ p.doi }}">{{ p.title }}<br><span class="muted">{{ p.journal }}, {{ p.year }}</span></a>
+    {% endif %}
+  {% endfor %}
+</div>

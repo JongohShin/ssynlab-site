@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="{{ page.lang | default: site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% seo %}
+  <link rel="icon" type="image/png" href="{{ '/assets/img/favicon.png' | relative_url }}">
+  <link rel="apple-touch-icon" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  {% comment %} A page with "lang: ko" in its front matter (the handbook) also loads the Korean font. {% endcomment %}
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700{% if page.lang == 'ko' %}&family=Noto+Sans+KR:wght@400;500;600;700{% endif %}&display=swap" rel="stylesheet">
+  {% comment %} ?v= changes with every build, so browsers never keep an old stylesheet after an update. {% endcomment %}
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
+</head>
+<body>
+  {% include header.html %}
+  <main>
+    {{ content }}
+  </main>
+  {% include footer.html %}
+  {% comment %}
+  Drawings (svg.ico) only move while they are on screen: the "on" class lets their CSS animations run.
+  Without this script, or in a browser without IntersectionObserver, they simply keep moving.
+  {% endcomment %}
+  <script>
+    (function () {
+      var icons = document.querySelectorAll('svg.ico');
+      if (!icons.length) return;
+      if (!('IntersectionObserver' in window)) {
+        for (var i = 0; i < icons.length; i++) icons[i].classList.add('on');
+        return;
+      }
+      var watch = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { e.target.classList.toggle('on', e.isIntersecting); });
+      }, { rootMargin: '60px' });
+      for (var j = 0; j < icons.length; j++) watch.observe(icons[j]);
+    })();
+  </script>
+</body>
+</html>

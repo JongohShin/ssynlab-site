@@ -1,0 +1,73 @@
+---
+layout: default
+title: Publications
+permalink: /publications/
+redirect_from:
+  - /papers/
+  - /publications-2/
+  - /patents/
+  - /patents-2/
+  - /patents-3/
+  - /2026-2/
+  - /2025-2/
+  - /2024-2/
+  - /2023/
+  - /2022-2/
+  - /2021-2/
+  - /2020-2/
+  - /2019-2/
+  - /2018-2/
+  - /2017-2/
+  - /2016-2/
+  - /2015-2/
+---
+{% assign pi = site.data.people.pi %}
+{% assign years = site.data.publications | group_by: "year" %}
+<section class="container page-head">
+  <h1>Publications</h1>
+  <p class="lead">{{ site.data.publications.size }} papers since 2015. # equal contribution, * corresponding author.</p>
+  {% comment %} Profile links appear once their addresses are filled in under pi in _data/people.yml. {% endcomment %}
+  {% assign profiles = "" | append: pi.scholar | append: pi.orcid | append: pi.pubmed %}
+  {% if profiles != "" %}
+  <div class="section-head" style="justify-content: flex-start; margin: 16px 0 0">
+    {% if pi.scholar and pi.scholar != "" %}<a href="{{ pi.scholar }}">Google Scholar</a>{% endif %}
+    {% if pi.orcid and pi.orcid != "" %}<a href="{{ pi.orcid }}">ORCID</a>{% endif %}
+    {% if pi.pubmed and pi.pubmed != "" %}<a href="{{ pi.pubmed }}">PubMed</a>{% endif %}
+  </div>
+  {% endif %}
+  <nav class="year-nav" aria-label="Years">
+    {% for y in years %}<a href="#y{{ y.name }}">{{ y.name }}</a>{% endfor %}
+  </nav>
+</section>
+
+<section class="container pb">
+  {% for y in years %}
+  <div class="pub-year" id="y{{ y.name }}">
+    <h2>{{ y.name }}</h2>
+    <div class="items">
+      {% for p in y.items %}
+      <div class="pub">
+        <a class="t" href="https://doi.org/{{ p.doi }}">{{ p.title }}</a>
+        <p class="a">{{ p.authors }}</p>
+        <p class="j"><em>{{ p.journal }}</em>, {{ p.details }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+
+  {% if site.data.patents.size > 0 %}
+  <div class="pub-year" id="patents">
+    <h2>Patents</h2>
+    <div class="items">
+      {% for t in site.data.patents %}
+      <div class="pub">
+        <p class="t">{{ t.title }}</p>
+        <p class="a">{{ t.inventors }}</p>
+        <p class="j">{{ t.number }}, {{ t.status }}, {{ t.year }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+</section>

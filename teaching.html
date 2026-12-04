@@ -1,0 +1,30 @@
+---
+layout: default
+title: Teaching
+permalink: /teaching/
+redirect_from:
+  - /lecture/
+---
+<section class="container page-head">
+  <h1>Teaching</h1>
+  <p class="lead">Courses taught by Jongoh Shin at Chonnam National University, from general biology to AI for biology.</p>
+</section>
+
+<section class="container pb" style="--pb: 104px">
+  <div class="table-wrap">
+    <table class="stack terms" style="min-width: 680px">
+      <thead><tr><th scope="col" style="width: 170px">Semester</th><th scope="col">Course</th><th scope="col" style="width: 220px">Level</th></tr></thead>
+      <tbody>
+        {% for t in site.data.teaching %}
+          {% for c in t.courses %}
+          <tr{% if forloop.first %} class="term-start"{% endif %}>
+            <td style="font-weight: 600">{% if forloop.first %}{{ t.term }}{% endif %}</td>
+            <td>{{ c.name }}{% if c.note %} <span class="muted">{{ c.note }}</span>{% endif %}</td>
+            <td class="body-text">{{ c.level }}</td>
+          </tr>
+          {% endfor %}
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>

@@ -1,0 +1,8 @@
+# Patents section on the Publications page. It stays hidden while this list is empty.
+# Example:
+# - year: 2025
+#   title: "Method for ..."
+#   inventors: "J. Shin, ..."
+#   number: "10-2025-0000000"
+#   status: Registered   # or Filed
+[]

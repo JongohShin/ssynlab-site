@@ -1,0 +1,153 @@
+---
+layout: default
+title: Research
+permalink: /research/
+description: Systems biology, AI and machine learning, and synthetic biology for understanding and engineering microbes.
+---
+{% comment %}
+Figures are drawings from _includes/icon.html with ordinary text labels. The layout classes (.fx, .flow, .tile,
+.group, .mini, .arr, .ov) are explained above "Research figures" in assets/css/style.css.
+Figure 1 follows the lab's own overview figure (the research overview image on the old site). Write each figure in reading order:
+up to 900 px wide the pieces stack from top to bottom in the order written here.
+{% endcomment %}
+
+<section class="container page-head pb">
+  <h1>Research</h1>
+  <p class="lead">We combine systems biology, synthetic biology and AI to understand how microbes work and to engineer them for health and sustainability. Genome-scale measurements train machine-learning models, and those models tell us what to build next.</p>
+
+  <div class="fx ov" style="margin-top: 56px">
+    <div class="ov-row three">
+      <div class="tile">{% include icon.html name="systems" %}<div><b>Systems biology</b><span>Genomics, transcriptomics, proteomics, metabolomics, genome-scale metabolic modeling</span></div></div>
+      <div class="tile">{% include icon.html name="ai" %}<div><b>AI and machine learning</b><span>Machine learning, deep learning</span></div></div>
+      <div class="tile">{% include icon.html name="synbio" %}<div><b>Synthetic biology</b><span>Genome editing, circuit design, genome design, synthesis and evolution</span></div></div>
+    </div>
+    <div class="ov-arrows three" aria-hidden="true"><span class="arr down"></span><span class="arr down"></span><span class="arr down"></span></div>
+    <div class="cell">
+      <div class="cell-in">
+        <div class="layer">{% include icon.html name="sensor" %}<b>Sensor layer</b></div>
+        <div class="layer">{% include icon.html name="transducer" %}<b>Transducer layer</b></div>
+        <div class="layer">{% include icon.html name="actuator" %}<b>Actuator layer</b></div>
+      </div>
+    </div>
+    <div class="ov-arrows five" aria-hidden="true"><span class="arr down"></span><span class="arr down"></span><span class="arr down"></span><span class="arr down"></span><span class="arr down"></span></div>
+    <div class="ov-row five">
+      <div class="app"><span class="disc">{% include icon.html name="env" %}</span><b>Environmental bioconversion</b></div>
+      <div class="app"><span class="disc">{% include icon.html name="cancer" %}</span><b>Cancer tracking and killing</b></div>
+      <div class="app"><span class="disc">{% include icon.html name="probiotic" %}</span><b>Gut and oral probiotics</b></div>
+      <div class="app"><span class="disc">{% include icon.html name="microbiome" %}</span><b>Microbiome engineering</b></div>
+      <div class="app"><span class="disc">{% include icon.html name="factory" %}</span><b>Cell factory bioproduction</b></div>
+    </div>
+  </div>
+  <p class="figcaption">Figure 1. Systems biology, AI and synthetic biology come together in engineered microbes that sense, compute and act, built for five kinds of application.</p>
+</section>
+
+<section class="section ruled" id="systems">
+  <div class="container">
+    <p class="eyebrow">01  Systems biology</p>
+    <h2>Measuring cells at genome scale</h2>
+    <div class="fx">
+      <div class="flow">
+        <div class="group">
+          <p class="grp-title">Multi-omics layers</p>
+          <div class="minis">
+            <div class="mini">{% include icon.html name="genome" %}<span>Genome</span></div>
+            <div class="mini">{% include icon.html name="transcriptome" %}<span>Transcriptome</span></div>
+            <div class="mini">{% include icon.html name="translatome" %}<span>Translatome</span></div>
+            <div class="mini">{% include icon.html name="proteome" %}<span>Proteome</span></div>
+            <div class="mini">{% include icon.html name="metabolome" %}<span>Metabolome</span></div>
+          </div>
+        </div>
+        <span class="arr" aria-hidden="true"></span>
+        <div class="tile">{% include icon.html name="compendium" %}<div><b>Data compendia</b><span>Hundreds of conditions, processed the same way</span></div></div>
+        <span class="arr" aria-hidden="true"></span>
+        <div class="tile">{% include icon.html name="model" %}<div><b>Models</b><span>Genome-scale metabolic and regulatory models</span></div></div>
+      </div>
+    </div>
+    <p class="figcaption">Figure 2. Multi-omics data become compendia, and compendia become models.</p>
+    <div class="split">
+      <div class="main body-text">
+        <p>We profile microbes across many layers at once: genomes, transcriptomes, translatomes, proteomes and metabolomes. Large datasets collected across hundreds of conditions and processed the same way let us compare how cells respond to nutrients, stress and their hosts.</p>
+        <p>We turn these data into genome-scale metabolic and regulatory models that explain cellular behavior and point to engineering targets.</p>
+      </div>
+      <div class="side">
+        {% include key-papers.html dois="10.1073/pnas.2531884123,10.1093/nar/gkag059,10.1128/mSystems.00696-21,10.1038/s41597-021-00837-7" %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section gray" id="ai">
+  <div class="container">
+    <p class="eyebrow">02  AI and machine learning</p>
+    <h2>Learning biology from data</h2>
+    <div class="fx">
+      <div class="flow">
+        <div class="tile">{% include icon.html name="heatmap" %}<div><b>Expression data</b><span>Large RNA-seq compendia</span></div></div>
+        <span class="arr" aria-hidden="true"></span>
+        <div class="tile">{% include icon.html name="ica" %}<div><b>Explainable ML</b><span>ICA, deep learning and more</span></div></div>
+        <span class="arr" aria-hidden="true"></span>
+        <div class="tile">{% include icon.html name="modules" %}<div><b>Regulatory modules</b><span>Genes that respond together</span></div></div>
+      </div>
+      <p class="flow-link">combined</p>
+      <div class="flow">
+        <div class="tile">{% include icon.html name="sequence" %}<div><b>DNA sequence</b><span>Genomes and promoters</span></div></div>
+        <span class="arr" aria-hidden="true"></span>
+        <div class="tile">{% include icon.html name="ai" %}<div><b>Deep learning</b><span>Genome language models such as Evo 2</span></div></div>
+        <span class="arr" aria-hidden="true"></span>
+        <div class="tile">{% include icon.html name="seq2func" %}<div><b>Sequence to function</b><span>Predicted expression, designed parts</span></div></div>
+      </div>
+    </div>
+    <p class="figcaption">Figure 3. Explainable machine learning finds structure in expression data; deep learning links that structure to DNA sequence.</p>
+    <div class="split">
+      <div class="main body-text">
+        <p>Biological datasets are now too large and too high-dimensional to read by eye. We use machine learning to find structure in them. Explainable methods such as independent component analysis (ICA) break thousands of expression profiles into regulatory modules that a biologist can interpret and test.</p>
+        <p>We also apply deep learning, including genome language models such as Evo 2 and AlphaGenome, to connect DNA sequence to function and to design promoters, genetic parts and pathways in silico. An in-house GPU server lets students train and fine-tune models inside the lab.</p>
+      </div>
+      <div class="side">
+        {% include key-papers.html dois="10.1128/msystems.00228-26,10.1093/nar/gkae742,10.1016/j.ymben.2024.05.007,10.1016/j.celrep.2023.112619" %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="synbio">
+  <div class="container">
+    <p class="eyebrow">03  Synthetic biology</p>
+    <h2>Building microbes with new functions</h2>
+    <div class="fx">
+      <div class="flow">
+        <div class="group">
+          <p class="grp-title">Toolkit</p>
+          <div class="minis">
+            <div class="mini">{% include icon.html name="crispr" %}<span>CRISPR genome editing</span></div>
+            <div class="mini">{% include icon.html name="screen" %}<span>Genome-wide CRISPRi screens</span></div>
+            <div class="mini">{% include icon.html name="circuit" %}<span>Genetic parts and circuits</span></div>
+            <div class="mini">{% include icon.html name="ale" %}<span>Adaptive laboratory evolution</span></div>
+          </div>
+        </div>
+        <span class="arr" aria-hidden="true"></span>
+        <div class="tile">{% include icon.html name="strain" %}<div><b>Engineered strain</b><span>Design, build, test</span></div></div>
+        <span class="arr" aria-hidden="true"></span>
+        <div class="group">
+          <p class="grp-title">Applications</p>
+          <div class="minis">
+            <div class="mini">{% include icon.html name="env" %}<span>CO<sub>2</sub>-fixing acetogens</span></div>
+            <div class="mini">{% include icon.html name="cancer" %}<span>Tumor-targeting <i>Salmonella</i></span></div>
+            <div class="mini">{% include icon.html name="probiotic" %}<span>Engineered probiotics</span></div>
+            <div class="mini">{% include icon.html name="factory" %}<span>Microbial cell factories</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="figcaption">Figure 4. A synthetic biology toolkit turns design ideas into strains for health, energy and the environment.</p>
+    <div class="split">
+      <div class="main body-text">
+        <p>We engineer microbes with a broad synthetic biology toolkit: CRISPR genome editing, genome-wide CRISPRi screens, characterized genetic parts and circuits, and adaptive laboratory evolution. Each round of design, build and test produces data that feeds the next round of learning.</p>
+        <p>Applications include CO<sub>2</sub>-fixing acetogens for gas fermentation, tumor-targeting <em>Salmonella</em>, engineered probiotics for gut and oral health, and microbial cell factories for chemicals and materials.</p>
+      </div>
+      <div class="side">
+        {% include key-papers.html dois="10.1073/pnas.2216244120,10.1016/j.ymben.2022.03.016,10.1021/acssynbio.9b00150,10.3389/fmicb.2020.00402" %}
+      </div>
+    </div>
+  </div>
+</section>
