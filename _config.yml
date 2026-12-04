@@ -4,7 +4,9 @@ description: >-
   SSyn Lab at Chonnam National University combines systems biology, synthetic biology
   and AI to understand microbes and engineer new ones.
 url: "https://www.ssynlab.net"
-baseurl: ""
+# Temporary, while the site is previewed at https://jongohshin.github.io/ssynlab-site/.
+# Set this back to "" when the custom domain (www.ssynlab.net) is connected.
+baseurl: "/ssynlab-site"
 lang: en
 timezone: Asia/Seoul
 
