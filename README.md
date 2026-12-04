@@ -47,17 +47,17 @@ GitHub 웹사이트에서 파일을 열고 연필 아이콘으로 고친 뒤 Com
 
 ## 처음 공개하는 순서
 
-### 1. GitHub에 올리고 임시 주소에서 확인
+### 1. GitHub에 올리고 임시 주소에서 확인 (2026년 12월 4일 완료)
 
-1. GitHub에서 새 저장소를 만듭니다. 이름은 `ssynlab-site`, 공개(Public)로 만듭니다. 무료 계정은 공개 저장소에서만 Pages를 쓸 수 있습니다. 사이트 내용은 어차피 공개되는 것이라 문제없지만, 개인 서류는 이 폴더에 넣지 마세요.
-2. 이 폴더의 파일을 전부 올립니다. GitHub Desktop을 쓰거나, 웹에서 "Add file > Upload files"로 끌어다 놓으면 됩니다.
-3. `_config.yml`의 `baseurl: ""`을 `baseurl: "/ssynlab-site"`로 바꿉니다. 임시 주소에서 사진과 링크가 제대로 보이게 하기 위한 것입니다.
-4. 저장소의 Settings > Pages에서 Source를 "Deploy from a branch", Branch를 `main`, 폴더를 `/ (root)`로 정하고 Save.
-5. 1~2분 뒤 `https://<GitHub 아이디>.github.io/ssynlab-site/`에서 새 사이트를 확인합니다. 이 단계에서 기존 사이트는 그대로 있습니다.
+- 저장소: https://github.com/JongohShin/ssynlab-site (공개). 무료 계정은 공개 저장소에서만 Pages를 쓸 수 있습니다. 폴더 전체가 공개되므로 개인 서류는 이 폴더에 넣지 마세요.
+- 임시 주소: https://jongohshin.github.io/ssynlab-site/ (Settings > Pages, `main` 브랜치의 `/ (root)`). 이 단계에서 기존 사이트는 그대로 있습니다.
+- 임시 주소에서 사진과 링크가 제대로 보이도록 `_config.yml`의 `baseurl`을 `"/ssynlab-site"`로 해 두었습니다. 도메인을 연결할 때 `""`로 되돌립니다(아래 2의 1번).
+- 이 Mac의 폴더가 원본입니다. 고친 뒤에는 `git add -A`, `git commit -m "무엇을 바꿨는지"`, `git push`로 올립니다(Claude에게 "올려줘"라고 해도 됩니다). GitHub 웹에서 직접 고쳤다면 이 폴더에서 `git pull`로 받아 와야 서로 어긋나지 않습니다.
+- 커밋에는 개인 이메일 대신 GitHub의 비공개용 주소(`...@users.noreply.github.com`)를 쓰도록 이 폴더에만 설정해 두었습니다.
 
 ### 2. ssynlab.net을 새 사이트로 연결
 
-1. `_config.yml`의 `baseurl`을 다시 `""`로 돌립니다.
+1. `_config.yml`의 `baseurl`을 다시 `""`로 돌리고(위의 임시 설명 두 줄도 지움) 올립니다.
 2. Settings > Pages > Custom domain에 `www.ssynlab.net`을 넣고 Save.
 3. Cafe24 관리 화면의 도메인 DNS 설정에서 다음처럼 바꿉니다.
 
