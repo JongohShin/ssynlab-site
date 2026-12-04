@@ -184,9 +184,43 @@ a.card.outline:hover { border-color: var(--line-2); }
 .key-papers a:hover { color: var(--navy); }
 .gray .key-papers a { border-color: var(--line-2); }
 
-.year-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
-.year-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--bg-2); color: var(--text); text-decoration: none; }
-.year-nav a:hover { background: var(--bg-3); color: var(--text); }
+/* Publications: year bars. One bar per year, as tall as that year's number of papers (--n out of --max).
+   Gray at rest; navy when pointed at, chosen, or (strip stuck to the top) when that year is being read. */
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.year-strip { --bar-h: 52px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 24px; padding: 10px 0; background: var(--bg); }
+/* Each link fills its whole column (the space between bars is the link's padding), so a press between two bars still lands on one. */
+.year-bars { --gap: 4px; position: relative; display: grid; grid-template-columns: repeat(var(--count), minmax(0, 1fr)); flex: 1 1 320px; max-width: 768px; margin: 0 calc(var(--gap) * -1); }
+.year-bars::after { content: ""; position: absolute; left: var(--gap); right: var(--gap); top: var(--bar-h); height: 1px; background: var(--line-2); pointer-events: none; }
+.year-bars a { display: flex; flex-direction: column; justify-content: flex-end; height: calc(var(--bar-h) + 31px); padding: 0 var(--gap); color: var(--muted); text-decoration: none; border-radius: 4px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.year-bars a:focus-visible { outline-offset: 0; }
+.year-bars .bar { display: block; height: calc(var(--bar-h) * var(--n) / var(--max)); min-height: 3px; background: var(--line-2); border-radius: 4px 4px 0 0; transform-origin: bottom; transition: background-color 0.15s, opacity 0.2s; animation: bar-grow 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--i) * 45ms); }
+.year-bars .yr { display: block; margin-top: 4px; line-height: 27px; text-align: center; white-space: nowrap; transition: color 0.15s; }
+.year-bars a:hover .bar, .year-bars a:focus-visible .bar, .year-bars a.is-on .bar, .year-bars a.is-current .bar { background: var(--navy); }
+.year-bars a:hover .yr, .year-bars a:focus-visible .yr, .year-bars a.is-on .yr, .year-bars a.is-current .yr { color: var(--text); }
+.year-bars.filtered a:not(.is-on):not(:hover):not(:focus-visible) .bar { opacity: 0.45; }
+.year-reset { min-height: 44px; margin-bottom: 31px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--bg-2); color: var(--text); font: inherit; cursor: pointer; }
+.year-reset:hover { background: var(--bg-3); }
+.year-reset[hidden] { display: none; }
+.year-sentinel { height: 1px; }
+.pub-year[hidden] { display: none; }
+#pub-readout { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+@keyframes bar-grow { from { transform: scaleY(0); } }
+/* Wide and tall screens: the strip stays at the top while the list scrolls under it. */
+@media (min-width: 900px) and (min-height: 700px) {
+  .year-strip { position: sticky; top: 0; z-index: 5; border-bottom: 1px solid transparent; transition: border-color 0.2s; }
+  .year-strip.stuck { border-bottom-color: var(--line); }
+  .pub-year { scroll-margin-top: 132px; }
+}
+/* Narrow screens: no room for twelve year labels at full size, so only the first and last year are written out.
+   The year in hand is named in the sentence above the bars. */
+@media (max-width: 760px) {
+  .year-bars { --gap: 2px; }
+  #pub-readout { display: block; }
+  .year-bars .yr { visibility: hidden; }
+  .year-bars a:first-child .yr, .year-bars a:last-child .yr { visibility: visible; display: flex; color: var(--muted); }
+  .year-bars a:last-child .yr { justify-content: flex-end; }
+  .year-reset { margin-bottom: 0; }
+}
 .pub-year { display: flex; flex-wrap: wrap; gap: 8px 48px; border-top: 1px solid var(--text); padding-top: 24px; margin-top: 48px; }
 .pub-year > h2 { flex: 0 0 120px; }
 .pub-year > .items { flex: 999 1 560px; min-width: 0; }
@@ -411,6 +445,7 @@ td .hb-list li + li { margin-top: 4px; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .year-bars .bar { animation: none; transition: none; }
   a, .row-link .title { transition: none; }
   .ico * { animation: none !important; }
   .arr::before { display: none; }

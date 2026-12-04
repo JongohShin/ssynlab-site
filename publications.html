@@ -23,9 +23,15 @@ redirect_from:
 ---
 {% assign pi = site.data.people.pi %}
 {% assign years = site.data.publications | group_by: "year" %}
-<section class="container page-head">
+{% comment %} The year bars run from the oldest year (left) to the newest (right). "most" is the tallest bar. {% endcomment %}
+{% assign oldest_first = years | reverse %}
+{% assign oldest = oldest_first | first %}
+{% assign most = 1 %}
+{% for y in years %}{% if y.items.size > most %}{% assign most = y.items.size %}{% endif %}{% endfor %}
+<section class="container page-head" style="padding-bottom: 32px">
   <h1>Publications</h1>
-  <p class="lead">{{ site.data.publications.size }} papers since 2015. # equal contribution, * corresponding author.</p>
+  {% comment %} The first sentence is the live readout of the year bars (assets/js/publications.js). {% endcomment %}
+  <p class="lead"><span id="pub-readout" data-total="{{ site.data.publications.size }}" data-since="{{ oldest.name }}">{{ site.data.publications.size }} papers since {{ oldest.name }}.</span> # equal contribution, * corresponding author.</p>
   {% comment %} Profile links appear once their addresses are filled in under pi in _data/people.yml. {% endcomment %}
   {% assign profiles = "" | append: pi.scholar | append: pi.orcid | append: pi.pubmed %}
   {% if profiles != "" %}
@@ -35,14 +41,30 @@ redirect_from:
     {% if pi.pubmed and pi.pubmed != "" %}<a href="{{ pi.pubmed }}">PubMed</a>{% endif %}
   </div>
   {% endif %}
-  <nav class="year-nav" aria-label="Years">
-    {% for y in years %}<a href="#y{{ y.name }}">{{ y.name }}</a>{% endfor %}
-  </nav>
 </section>
 
-<section class="container pb">
+<section class="container pb" id="pub-list">
+  {% comment %}
+  Year bars: one bar per year, as tall as that year's number of papers. Each is a link to that year, so the page
+  works without JavaScript. With it (assets/js/publications.js) a bar shows its count on hover, filters the list
+  when pressed, and on wide screens the strip stays at the top and marks the year being read.
+  {% endcomment %}
+  <div class="year-sentinel" aria-hidden="true"></div>
+  <div class="year-strip" id="year-strip">
+    <nav class="year-bars" aria-label="Papers per year" style="--count: {{ years.size }}; --max: {{ most }}">
+      {% for y in oldest_first %}
+      <a href="#y{{ y.name }}" data-year="{{ y.name }}" data-n="{{ y.items.size }}" style="--n: {{ y.items.size }}; --i: {{ forloop.index0 }}" aria-label="{{ y.name }}, {{ y.items.size }} {% if y.items.size == 1 %}paper{% else %}papers{% endif %}">
+        <span class="bar" aria-hidden="true"></span>
+        <span class="yr" aria-hidden="true">{{ y.name }}</span>
+      </a>
+      {% endfor %}
+    </nav>
+    <button type="button" class="year-reset" id="year-reset" hidden>Show all years</button>
+  </div>
+  <p class="visually-hidden" id="pub-status" aria-live="polite"></p>
+
   {% for y in years %}
-  <div class="pub-year" id="y{{ y.name }}">
+  <div class="pub-year" id="y{{ y.name }}" data-year="{{ y.name }}">
     <h2>{{ y.name }}</h2>
     <div class="items">
       {% for p in y.items %}
@@ -71,3 +93,5 @@ redirect_from:
   </div>
   {% endif %}
 </section>
+
+<script src="{{ '/assets/js/publications.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}" defer></script>

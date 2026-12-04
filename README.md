@@ -22,6 +22,7 @@
 | `assets/files/` | CV 등 내려받을 파일 |
 | `assets/css/style.css` | 디자인 (색, 글자 크기, 아이콘의 움직임) |
 | `assets/js/hero.js` | 첫 화면 위쪽의 움직이는 그림 (미생물, 오믹스 데이터, 신경망, DNA) |
+| `assets/js/publications.js` | Publications 위쪽 연도 막대의 동작 (연도별 편수 보기, 한 해만 골라 보기) |
 | `_includes/icon.html` | Research 그림과 홈 카드에 쓰는 아이콘 28개 |
 | `scripts/add_publication.py` | DOI로 논문 항목 만들기 |
 | `CLAUDE.md` | Claude가 이 사이트를 고칠 때 따르는 규칙 |
@@ -33,7 +34,7 @@
 | 하고 싶은 것 | 고칠 곳 |
 |---|---|
 | 뉴스 추가 | `_posts/`에 새 `.md` 파일. 기존 글 하나를 복사해 앞부분(`title`, `date`, `event_date`, `summary`, `type`)과 본문만 바꾸기. 제목과 본문은 영어로 씁니다. 사진은 `assets/img/news/<글 이름>/`에 넣기 |
-| 논문 추가 | `python3 scripts/add_publication.py <DOI>` 결과를 `_data/publications.yml` 맨 위에 붙이고, 본인 이름에 `<b></b>`, 공동1저자 `#`, 교신 `*` 표시 |
+| 논문 추가 | `python3 scripts/add_publication.py <DOI>` 결과를 `_data/publications.yml` 맨 위에 붙이고, 본인 이름에 `<b></b>`, 공동1저자 `#`, 교신 `*` 표시. Publications 위쪽의 연도 막대와 "40 papers since 2015." 문장은 이 목록에서 자동으로 계산되므로 따로 고칠 것이 없습니다 |
 | 홈 화면 대표 논문 바꾸기 | `publications.yml`에서 `selected: true`를 옮기기 (4편 권장) |
 | 구성원 추가, 졸업 | `_data/people.yml`. 사진은 `assets/img/people/`에 세로 3:4 JPG (600 x 800). 얼굴만 크게 자르지 말고 머리 위 여백과 어깨가 보이는 증명사진 그대로 넣기. 이름 밑에는 `role`, `since`와, 있으면 `note`(예: 지원 프로그램)가 나옴. 연구 팀과 lab manager 같은 역할은 적지 않음 |
 | 수업 추가 | `_data/teaching.yml` 맨 위에 학기 추가 (`name` 과목명, `note` 과목 코드나 분반, `level`) |
