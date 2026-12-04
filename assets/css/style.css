@@ -215,13 +215,14 @@ table.terms tbody tr.term-start { border-top-color: var(--line-2); }
 
 /* People */
 .pi { display: flex; flex-wrap: wrap; gap: 40px 56px; align-items: flex-start; border-top: 1px solid var(--line); padding-top: 56px; }
-/* Photos are 3:4 portraits with square corners, shown whole so no face is cut. */
-.pi img { width: 184px; height: auto; aspect-ratio: 3 / 4; border-radius: 4px; object-fit: cover; object-position: center top; flex: 0 0 184px; background: var(--bg-2); }
+/* Photos are 3:4 portraits with square corners, shown whole so no face is cut. A thin gray line frames them,
+   because most are ID photos with a white background that would otherwise fade into the page. */
+.pi img { width: 184px; height: auto; aspect-ratio: 3 / 4; border-radius: 4px; object-fit: cover; object-position: center top; flex: 0 0 184px; background: var(--bg-2); border: 1px solid var(--line-2); }
 .pi .about { flex: 999 1 480px; min-width: 0; }
 .pi .links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 20px; }
 .pi .links a { text-decoration: none; font-weight: 500; padding: 10px 0; }
 .members { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 40px 32px; }
-.member img, .member .initials { display: block; width: 100%; max-width: 160px; height: auto; aspect-ratio: 3 / 4; border-radius: 4px; object-fit: cover; object-position: center top; background: var(--bg-3); }
+.member img, .member .initials { display: block; width: 100%; max-width: 160px; height: auto; aspect-ratio: 3 / 4; border-radius: 4px; object-fit: cover; object-position: center top; background: var(--bg-3); border: 1px solid var(--line-2); }
 .member .initials { display: flex; align-items: center; justify-content: center; color: var(--muted); font-weight: 600; }
 .member .info { margin-top: 16px; min-width: 0; }
 .member .name { font-weight: 600; }

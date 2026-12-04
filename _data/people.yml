@@ -1,5 +1,7 @@
 # People page. Photos: 3:4 portrait JPG in assets/img/people/ (600 x 800), head and shoulders with some space
 # above the hair. Leave photo out to show initials.
+# Each member: name, role, since, photo, and an optional note shown after "Since ..." (e.g. a fellowship program).
+# Research teams and lab duties (lab manager) are not listed, at the owner's request (2026-12-04).
 # To move someone to alumni: delete them from their group and add them under alumni with where they went.
 
 pi:
@@ -25,30 +27,26 @@ groups:
       - name: Seongmin Kim, Ph.D.
         role: Postdoctoral researcher
         since: Fall 2026
-        team: KAIST InnoCORE program
+        note: KAIST InnoCORE program
         photo: /assets/img/people/seongmin-kim.jpg
 
   - title: Graduate students
     members:
       - name: Namgyu Lee
-        role: M.S. student, lab manager
+        role: M.S. student
         since: Spring 2026
-        team: Salmonella team
         photo: /assets/img/people/namgyu-lee.jpg
       - name: Jeonghee Seo
         role: M.S. student
         since: Spring 2026
-        team: Salmonella team
         photo: /assets/img/people/jeonghee-seo.jpg
       - name: Unyong Jeong
         role: M.S. student
         since: Fall 2026
-        team: microbial systems team
         photo: /assets/img/people/unyong-jeong.jpg
       - name: Seolmin Oh
         role: M.S. student (integrated B.S. and M.S.)
         since: Fall 2026
-        team: microbial systems team
         photo: /assets/img/people/seolmin-oh.jpg
 
   - title: Undergraduate researchers
@@ -56,22 +54,18 @@ groups:
       - name: Hyunji Kim
         role: Undergraduate researcher (integrated B.S. and M.S.)
         since: Fall 2025
-        team: microbial systems team
         photo: /assets/img/people/hyunji-kim.jpg
       - name: Chaeeun Kim
         role: Undergraduate researcher (integrated B.S. and M.S.)
         since: Fall 2025
-        team: microbial systems team
         photo: /assets/img/people/chaeeun-kim.jpg
       - name: Seojun Lee
         role: Undergraduate researcher (integrated B.S. and M.S.)
         since: Spring 2026
-        team: Salmonella team
         photo: /assets/img/people/seojun-lee.jpg
       - name: Chaerin Hong
         role: Undergraduate researcher (integrated B.S. and M.S.)
         since: Fall 2026
-        team: Salmonella team
         photo: /assets/img/people/chaerin-hong.jpg
 
 # Example:

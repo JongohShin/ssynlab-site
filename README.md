@@ -35,46 +35,55 @@
 | 뉴스 추가 | `_posts/`에 새 `.md` 파일. 기존 글 하나를 복사해 앞부분(`title`, `date`, `event_date`, `summary`, `type`)과 본문만 바꾸기. 제목과 본문은 영어로 씁니다. 사진은 `assets/img/news/<글 이름>/`에 넣기 |
 | 논문 추가 | `python3 scripts/add_publication.py <DOI>` 결과를 `_data/publications.yml` 맨 위에 붙이고, 본인 이름에 `<b></b>`, 공동1저자 `#`, 교신 `*` 표시 |
 | 홈 화면 대표 논문 바꾸기 | `publications.yml`에서 `selected: true`를 옮기기 (4편 권장) |
-| 구성원 추가, 졸업 | `_data/people.yml`. 사진은 `assets/img/people/`에 세로 3:4 JPG (600 x 800). 얼굴만 크게 자르지 말고 머리 위 여백과 어깨가 보이는 증명사진 그대로 넣기 |
+| 구성원 추가, 졸업 | `_data/people.yml`. 사진은 `assets/img/people/`에 세로 3:4 JPG (600 x 800). 얼굴만 크게 자르지 말고 머리 위 여백과 어깨가 보이는 증명사진 그대로 넣기. 이름 밑에는 `role`, `since`와, 있으면 `note`(예: 지원 프로그램)가 나옴. 연구 팀과 lab manager 같은 역할은 적지 않음 |
 | 수업 추가 | `_data/teaching.yml` 맨 위에 학기 추가 (`name` 과목명, `note` 과목 코드나 분반, `level`) |
 | CV 교체 | `assets/files/CV_Jongoh_Shin.pdf`를 같은 이름으로 덮어쓰기 |
-| Lab life 사진 추가 | 사진을 `assets/img/gallery/`에 넣고 `_data/gallery.yml`에 항목 추가. `date`(예: "Apr 2026")와 `title`(짧은 영어 한 줄)을 쓰면 사진 밑에 표시됨. 둘 다 생략 가능. 긴 변 1600 px 이하, 위치 정보(EXIF) 제거 |
+| Lab life 사진 추가 | 사진을 `assets/img/gallery/`에 넣고 `_data/gallery.yml`의 **맨 위**에 항목 추가(최근 사진이 위에 오도록, 날짜 없는 사진은 맨 아래). `date`(예: "Apr 2026")와 `title`(짧은 영어 한 줄)을 쓰면 사진 밑에 표시됨. 둘 다 생략 가능. 긴 변 1600 px 이하, 위치 정보(EXIF) 제거 |
 | 핸드북 내용 고치기 | `handbook.html`. Craft 문서(jongoh.craft.me/KPrkQX2p7L9d39)를 2026년 12월 4일에 옮긴 것이라, Craft 쪽을 고쳐도 사이트에는 반영되지 않습니다. 한쪽만 쓰는 것을 권장 |
 | 지도 위치 바꾸기 | `join.html`의 "Visit us" 부분. 지도와 링크 주소 안의 검색어(건물 이름)를 바꾸기 |
 | 로고 교체 | `assets/img/logo.png`. 그림 둘레의 빈 여백을 잘라낸 파일로 넣기 (여백이 있으면 로고가 작아 보임) |
 
 GitHub 웹사이트에서 파일을 열고 연필 아이콘으로 고친 뒤 Commit 하면 1~2분 뒤 사이트에 반영됩니다.
 
-## 처음 공개하는 순서
+## 공개와 도메인 (2026년 12월 4일 연결)
 
-### 1. GitHub에 올리고 임시 주소에서 확인 (2026년 12월 4일 완료)
+### 1. 사이트가 있는 곳
 
+- 주소: https://www.ssynlab.net. `ssynlab.net`(www 없음)과 예전 임시 주소 `jongohshin.github.io/ssynlab-site`도 이 주소로 넘어옵니다.
 - 저장소: https://github.com/JongohShin/ssynlab-site (공개). 무료 계정은 공개 저장소에서만 Pages를 쓸 수 있습니다. 폴더 전체가 공개되므로 개인 서류는 이 폴더에 넣지 마세요.
-- 임시 주소: https://jongohshin.github.io/ssynlab-site/ (Settings > Pages, `main` 브랜치의 `/ (root)`). 이 단계에서 기존 사이트는 그대로 있습니다.
-- 임시 주소에서 사진과 링크가 제대로 보이도록 `_config.yml`의 `baseurl`을 `"/ssynlab-site"`로 해 두었습니다. 도메인을 연결할 때 `""`로 되돌립니다(아래 2의 1번).
+- GitHub 설정(Settings > Pages): `main` 브랜치의 `/ (root)`, Custom domain `www.ssynlab.net`, Enforce HTTPS 켬.
+- 폴더 맨 위의 `CNAME` 파일(`www.ssynlab.net` 한 줄)이 도메인을 정합니다. **지우거나 고치지 마세요.** `_config.yml`의 `baseurl`은 `""`입니다.
 - 이 Mac의 폴더가 원본입니다. 고친 뒤에는 `git add -A`, `git commit -m "무엇을 바꿨는지"`, `git push`로 올립니다(Claude에게 "올려줘"라고 해도 됩니다). GitHub 웹에서 직접 고쳤다면 이 폴더에서 `git pull`로 받아 와야 서로 어긋나지 않습니다.
 - 커밋에는 개인 이메일 대신 GitHub의 비공개용 주소(`...@users.noreply.github.com`)를 쓰도록 이 폴더에만 설정해 두었습니다.
+- 예전 WordPress 주소는 자동으로 넘어갑니다. 예전 뉴스 글 주소, `/papers/`, `/lecture/`, `/contact/`, `/photo/`는 새 페이지로 연결되게 해 두었습니다.
 
-### 2. ssynlab.net을 새 사이트로 연결
+### 2. 도메인(DNS) 설정
 
-1. `_config.yml`의 `baseurl`을 다시 `""`로 돌리고(위의 임시 설명 두 줄도 지움) 올립니다.
-2. Settings > Pages > Custom domain에 `www.ssynlab.net`을 넣고 Save.
-3. Cafe24 관리 화면의 도메인 DNS 설정에서 다음처럼 바꿉니다.
+도메인은 Cafe24에 등록되어 있고 네임서버도 Cafe24입니다(`ns1.cafe24.com` 등). 네임서버는 그대로 두고 레코드만 바꿨습니다.
 
-| 레코드 | 호스트 | 값 |
-|---|---|---|
-| CNAME | `www` | `<GitHub 아이디>.github.io` |
-| A | `@` (ssynlab.net) | `185.199.108.153` |
-| A | `@` | `185.199.109.153` |
-| A | `@` | `185.199.110.153` |
-| A | `@` | `185.199.111.153` |
+화면: 카페24 호스팅센터(hosting.cafe24.com) 로그인 > **나의 서비스 관리 > 도메인 관리 > DNS 관리** > `ssynlab.net` 선택. 종류별로 **호스트IP(A 레코드) 관리**, **별칭(CNAME) 관리**, **메일서버(MX) 관리**, **SPF 관리**, **TXT 관리**가 있고, 줄을 고른 뒤 [수정]·[삭제]를 누르거나 [A 레코드 추가]·[CNAME 추가]로 새 줄을 만듭니다. 바꾼 값은 30분~1시간 안에 반영된다고 안내되어 있습니다(12월 4일에는 몇 분 만에 반영).
 
-   이 IP 주소는 GitHub 공식 안내(docs.github.com, "Managing a custom domain for your GitHub Pages site")에서 한 번 더 확인하세요. 순서는 GitHub에 도메인을 먼저 넣고(2번) 그다음 DNS를 바꾸는 것(3번)이 안전합니다. 바꾸기 전에 지금 있는 레코드 목록을 화면 캡처해 두면 되돌리기 쉽습니다. **MX(메일) 레코드는 건드리지 않습니다.** 지금 MX가 Cafe24 서버를 가리키고 있어서, @ssynlab.net 메일을 쓰고 있다면 그대로 두어야 합니다.
+| 종류 | 호스트 | 지금 값 | 바꾸기 전 값 |
+|---|---|---|---|
+| A | `ssynlab.net` | `185.199.108.153` (GitHub) | `112.175.246.100` (Cafe24 호스팅 서버) |
+| CNAME | `www.ssynlab.net` | `jongohshin.github.io` | `ssynlab.net` |
+| CNAME | `*.ssynlab.net` | `ssynlab.net` | 같음 (고를 수 없는 줄) |
+| MX | `ssynlab.net` | `10 uws8-wpm-091.cafe24.com` | 같음 |
+| TXT (SPF) | `ssynlab.net` | `v=spf1 ip4:112.175.246.100 ~all` | 같음 |
 
-4. 몇 분에서 몇 시간 뒤 www.ssynlab.net에 새 사이트가 뜹니다. Settings > Pages에서 "Enforce HTTPS"를 켭니다.
-5. 기존 주소는 자동으로 넘어갑니다. 예전 뉴스 글 주소, `/papers/`, `/lecture/`, `/contact/`, `/photo/`는 새 페이지로 연결되게 해 두었습니다.
-6. 구글 서치 콘솔과 네이버 서치어드바이저에 `https://www.ssynlab.net/sitemap.xml`을 제출합니다.
-7. 며칠 문제없으면 Cafe24 **호스팅**만 해지합니다. **도메인(ssynlab.net) 등록은 유지**해야 합니다. 해지 전에 WordPress 백업(`wordpress_backup_20261105`)이 있는지 확인하세요.
+알아 둘 점입니다.
+
+- **A 레코드는 하나만 들어갑니다.** GitHub는 네 개(`185.199.108.153`, `.109.153`, `.110.153`, `.111.153`)를 권하지만, Cafe24는 호스팅 계정에 연결된 도메인의 루트 도메인에 한 줄만 두게 합니다([수정]만 되고 추가는 안 됨). `www`는 CNAME이라 네 주소를 모두 쓰고, `ssynlab.net`은 `www`로 넘기는 일만 하므로 지장은 없습니다. 호스팅 연결이 풀린 뒤 추가가 되면 나머지 세 개를 넣습니다.
+- **`*.ssynlab.net` 줄은 지울 수 없습니다.** Cafe24 호스팅 연결이 만든 줄로 보입니다. 이 줄 때문에 `아무이름.ssynlab.net`이 전부 GitHub로 향하고, 다른 GitHub 사용자가 자기 사이트에 그 주소를 붙일 수 있습니다. 아래 3의 1번(도메인 인증)으로 막고, 호스팅을 해지한 뒤 이 줄이 없어졌는지 확인합니다.
+- @ssynlab.net 메일은 쓰지 않으므로(2026년 12월 확인) MX와 SPF는 사이트와 무관합니다.
+- 화면 이름과 제약은 Cafe24 도움말(help.cafe24.com "DNS 관리 메뉴 상세 가이드")과 2026년 12월 4일의 실제 화면 기준입니다. GitHub의 주소 네 개는 docs.github.com "Managing a custom domain for your GitHub Pages site"에 있습니다.
+
+### 3. 남은 일
+
+1. **도메인 인증(권장).** GitHub에 로그인해 오른쪽 위 프로필 사진 > Settings > 왼쪽의 Pages > "Add a domain"에 `ssynlab.net`을 넣으면 TXT 레코드의 이름과 값을 알려 줍니다. Cafe24의 **TXT 관리**에 그대로 추가하고, GitHub에서 Verify를 누릅니다. 인증하면 다른 GitHub 계정은 `ssynlab.net`과 그 바로 아래 주소(`이름.ssynlab.net`)를 쓸 수 없습니다. 인증한 뒤에도 그 TXT 줄은 지우지 않습니다.
+2. 구글 서치 콘솔과 네이버 서치어드바이저에 `https://www.ssynlab.net/sitemap.xml`을 제출합니다.
+3. 며칠 문제없으면 Cafe24 **호스팅**만 해지합니다. **도메인(ssynlab.net) 등록은 유지**해야 하고, 도메인 연장도 계속 Cafe24에서 합니다. 해지 전에 WordPress 백업(`wordpress_backup_20261105`)이 있는지 확인하세요.
+4. 호스팅을 해지하거나 도메인 연결을 해제한 **직후에 DNS 관리 화면을 다시 봅니다.** 호스팅 연결이 만든 줄이 함께 정리될 수 있으므로, 위 표의 A 레코드와 `www` CNAME이 남아 있는지 확인하고 없어졌으면 다시 넣습니다. `*.ssynlab.net` 줄이 사라졌는지, A 레코드를 세 개 더 넣을 수 있는지도 이때 봅니다. MX와 SPF는 이때 지워도 됩니다.
 
 ## 내 컴퓨터에서 미리 보기 (선택)
 

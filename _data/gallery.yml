@@ -1,24 +1,10 @@
 # Photos on the Lab life page (lab-life.html), shown in the order listed here.
+# Keep the newest first (the owner asked for this on 2026-12-04): add a new photo at the top.
+# Photos without a date stay at the end.
 # file:  the picture, in assets/img/gallery/
 # date:  optional, shown under the picture as written, e.g. "Apr 2026" or "Apr 9, 2026"
 # title: optional, one short line shown under the picture
 # alt:   what the picture shows, for visitors who cannot see it
-- file: /assets/img/gallery/01.jpg
-  date: "Nov 2025"
-  title: "Lab group photo"
-  alt: "Six lab members in a studio group photo"
-- file: /assets/img/gallery/02.jpg
-  date: "Apr 2026"
-  title: "KSBB Spring Meeting, Yeosu"
-  alt: "Conference hall with rows of e-poster screens and a large projection screen"
-- file: /assets/img/gallery/03.jpg
-  date: "Apr 2026"
-  title: "Presenting an e-poster, KSBB Spring Meeting"
-  alt: "A lab member explaining an e-poster on a tall screen to a visitor"
-- file: /assets/img/gallery/04.jpg
-  date: "Apr 2026"
-  title: "Lab members at the KSBB Spring Meeting"
-  alt: "Two lab members standing beside e-poster screen number 13"
 - file: /assets/img/gallery/05.jpg
   date: "Jun 2026"
   title: "Unyong Jeong's poster, KMB 2026"
@@ -35,6 +21,22 @@
   date: "Jun 2026"
   title: "KMB 2026, Gyeongju"
   alt: "Lab members posing in front of the KMB 2026 backdrop"
+- file: /assets/img/gallery/02.jpg
+  date: "Apr 2026"
+  title: "KSBB Spring Meeting, Yeosu"
+  alt: "Conference hall with rows of e-poster screens and a large projection screen"
+- file: /assets/img/gallery/03.jpg
+  date: "Apr 2026"
+  title: "Presenting an e-poster, KSBB Spring Meeting"
+  alt: "A lab member explaining an e-poster on a tall screen to a visitor"
+- file: /assets/img/gallery/04.jpg
+  date: "Apr 2026"
+  title: "Lab members at the KSBB Spring Meeting"
+  alt: "Two lab members standing beside e-poster screen number 13"
+- file: /assets/img/gallery/01.jpg
+  date: "Nov 2025"
+  title: "Lab group photo"
+  alt: "Six lab members in a studio group photo"
 - file: /assets/img/gallery/09.jpg
   title: "SSYN in the sand"
   alt: "SSYN and a heart written in the sand at the beach"

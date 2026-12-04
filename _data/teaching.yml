@@ -2,7 +2,9 @@
 - term: Fall 2026
   courses:
     - { name: AI Biology, note: BIO8023, level: Undergraduate }
+    - { name: AI Engineering Biology, note: GR26492, level: Graduate }
     - { name: Environmental Science, note: CLT0086, level: General education }
+    - { name: Biology Laboratory 2, note: CLT0092, level: General education }
 - term: Spring 2026
   courses:
     - { name: General Biology 1, note: "sections 2 and 12", level: General education }
