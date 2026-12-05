@@ -4,7 +4,7 @@ What was done to the SSyn Lab website, when and why. The rules that follow from 
 
 How to keep it: add a new entry at the top of the log after every change (date, what, why, commit). Keep "Open items" true: add what is undecided or waiting on the owner, and remove what is settled.
 
-## Where things stand (2026-12-04)
+## Where things stand (2026-12-05)
 
 - The site is live at https://www.ssynlab.net, served by GitHub Pages from the `main` branch of https://github.com/JongohShin/ssynlab-site. HTTPS is enforced. `ssynlab.net`, `http://` and the old preview address `jongohshin.github.io/ssynlab-site` all forward to it.
 - The domain is registered at Cafe24, which also runs its DNS. The owner changes DNS there; the records and their limits are in `README.md`, "공개와 도메인".
@@ -28,15 +28,21 @@ Content the owner has not confirmed:
 5. The postdoc's line "KAIST InnoCORE program" under People. Research teams and "lab manager" were removed at the owner's request; this note was kept and the owner was asked whether to drop it too.
 6. The list "아직 채울 것" at the end of `README.md`: Scholar, ORCID and PubMed links, patents, the date of the last Lab life photo, one empty item in the handbook, a newer CV.
 
-Waiting for the owner's decision:
-
-7. Motion on Windows. On 2026-12-05 the owner opened the site in Edge on Windows and the drawings did not seem to move. Edge uses the same engine as Chrome, where they move, and the only thing in the site that stops every drawing at once is the visitor's "reduce motion" setting (`prefers-reduced-motion`): `.ico * { animation: none }` in `assets/css/style.css`, and `reduced` in `assets/js/hero.js`, which also hides the pause button. On Windows that setting is "Animation effects" (Settings > Accessibility > Visual effects), which is often off for speed or in remote desktop sessions, not only for accessibility. This could not be tested on a Windows PC from here. The owner was asked whether the drawings should move regardless of that setting (keeping the pause button on the home page) or stay still as now. Until they answer, leave the behaviour as it is.
-
 Not checked:
 
-8. Publications year bars: every state was measured in the preview, but the motion itself (bars growing, the number counting up, smooth scrolling) was not watched, because the preview pane was not on screen. The owner was told and has not reported a problem.
+7. Publications year bars: every state was measured in the preview, but the motion itself (bars growing, the number counting up, smooth scrolling) was not watched, because the preview pane was not on screen. The owner was told and has not reported a problem.
 
 ## Log
+
+### 2026-12-05 · Drawings move for every visitor
+
+The owner opened the site in Edge on Windows and the drawings did not seem to move. Edge uses the same engine as Chrome, where they move; the only thing in the site that stopped every drawing at once was the visitor's "reduce motion" setting (`prefers-reduced-motion`), which on Windows is "Animation effects" (Settings > Accessibility > Visual effects) and is often off for speed or in remote desktop sessions. This was concluded from the code; it could not be tested on a Windows PC. Asked whether the drawings should move regardless of that setting, with the pause button kept, or stay still as before, the owner chose to make them move.
+
+- `assets/css/style.css`: the reduce-motion block no longer stops the icons, hides the travelling dot on the arrows, or stops the year bars. It keeps instant page scrolling and no hover fades.
+- `assets/js/hero.js`: no longer reads the setting. The animation always starts and the pause button is always shown.
+- `assets/js/publications.js`: the total always counts up; only the smooth scroll back to the list still follows the setting.
+- Rule added to `CLAUDE.md`, "Design rules". What is given up: a visitor who turned motion off on purpose now sees small, slow loops, and can pause only the home animation.
+- If the owner still sees no motion on that PC after this is published, the cause is something else and needs a look on that machine (first check whether the pause button beside "Build" is there).
 
 ### 2026-12-04 · Records for later sessions and other agents (pushed 2026-12-05)
 
@@ -68,7 +74,7 @@ The owner asked for an idea for Publications that is interactive and animated wi
 
 - One bar per year, as tall as that year's number of papers, worked out from `_data/publications.yml` at build time. The sentence above reads "40 papers since 2015."
 - `assets/js/publications.js`: pointing at a bar shows that year's count; pressing a bar shows only that year ("Show all years" undoes it); the total counts up once on load; on screens at least 900 px wide and 700 px tall the strip sticks to the top and marks the year being read.
-- Up to 760 px wide only the first and last year are written under the bars. Without JavaScript each bar is a plain link to its year. Motion is off for reduced motion.
+- Up to 760 px wide only the first and last year are written under the bars. Without JavaScript each bar is a plain link to its year. At first the motion was off for visitors with reduced motion; that changed on 2026-12-05 (see above).
 - Decisions made while testing: each link fills its whole column so that a press between two bars still lands on one; whether the strip is stuck is read from its position on scroll rather than from an IntersectionObserver; the count-up ends on the real total by a timer even if the browser draws no frames.
 - The strip is about 50 px taller than the row of links it replaced.
 

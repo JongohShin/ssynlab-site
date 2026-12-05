@@ -443,12 +443,13 @@ td .hb-list li + li { margin-top: 4px; }
 .post-body img { display: block; width: 100%; margin: 24px 0; border-radius: 16px; }
 .back { display: inline-block; margin-top: 8px; text-decoration: none; font-weight: 500; padding: 10px 0; }
 
+/* Visitors whose device asks for reduced motion: only page scrolling and hover fades follow that setting.
+   The drawings (icons, arrows, the home animation, the year bars) play for everyone. The owner decided this
+   on 2026-12-05: on many Windows PCs the setting is off for speed, and there the site just looked broken.
+   Do not add rules here that stop a drawing. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .year-bars .bar { animation: none; transition: none; }
   a, .row-link .title { transition: none; }
-  .ico * { animation: none !important; }
-  .arr::before { display: none; }
 }
 
 /* Tablets and phones: the animation sits above the text. */

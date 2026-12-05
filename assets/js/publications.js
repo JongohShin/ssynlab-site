@@ -4,7 +4,8 @@
    - pressing a bar shows only that year's papers; pressing it again, or "Show all years", brings the rest back;
    - on wide screens the strip stays at the top (CSS) and the bar of the year being read is marked;
    - the total counts up once when the page opens.
-   Motion is skipped for visitors who ask for reduced motion. */
+   The bars and the count-up play for every visitor (the owner's decision, 2026-12-05). Only the smooth scroll
+   back to the top of the list follows the device's "reduce motion" setting. */
 (function () {
   var strip = document.getElementById('year-strip');
   var readout = document.getElementById('pub-readout');
@@ -19,7 +20,7 @@
   var list = document.getElementById('pub-list');
   var total = parseInt(readout.getAttribute('data-total'), 10);
   var since = readout.getAttribute('data-since');
-  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;   // used for page scrolling only
   var selected = null;   // the year the list is filtered to, or null
   var pointed = null;    // the year under the pointer or keyboard focus, or null
   var stuck = false;
@@ -100,7 +101,7 @@
   spy();
 
   // Count up to the total once, when the page opens at the top.
-  if (!calm && window.requestAnimationFrame && window.pageYOffset < 200) {
+  if (window.requestAnimationFrame && window.pageYOffset < 200) {
     counting = true;
     var start = null;
     var step = function (t) {

@@ -6,7 +6,11 @@
 
    Markup: index.html (#hero). Styles: "Home hero" in assets/css/style.css.
    To adjust: COUNT (particles), HOLD (seconds per shape), COLORS, and the four blocks inside target().
-   Each shape lives in a box of about -1.3..1.3 across and -1.05..1.05 down, with (0, 0) at its center. */
+   Each shape lives in a box of about -1.3..1.3 across and -1.05..1.05 down, with (0, 0) at its center.
+
+   It plays for every visitor, whatever the device's "reduce motion" setting (the owner's decision, 2026-12-05:
+   on many Windows PCs that setting is off for speed and the picture simply looked broken).
+   Whoever wants it still can stop it with the pause button, which is always shown. */
 (function () {
   'use strict';
 
@@ -25,7 +29,6 @@
   var COUNT = SMALL ? 1500 : 2800;
   var DUST = SMALL ? 60 : 120;
   var COLORS = ['236,241,255', '172,196,255', '118,154,255'];   // white, ice blue, blue (r,g,b)
-  var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   /* Seeded random numbers, so the picture is the same on every visit. */
   var seed = 20261204;
@@ -354,7 +357,7 @@
     for (var i = 0; i < COUNT; i++) switchAt[i] = T + Math.random() * (byUser ? 0.25 : 0.55);
     steps.forEach(function (b, k) {
       if (k === next) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
-      b.style.setProperty('--p', reduced && k === next ? '1' : '0');
+      b.style.setProperty('--p', '0');
     });
     if (!running) { settle(); draw(0); }
   }
@@ -372,14 +375,13 @@
   }
 
   function update() {
-    var want = inView && !paused && !reduced && !document.hidden;
+    var want = inView && !paused && !document.hidden;
     if (want && !running) { running = true; last = window.performance.now(); raf = window.requestAnimationFrame(loop); }
     else if (!want && running) { running = false; if (raf) window.cancelAnimationFrame(raf); raf = 0; }
   }
 
   steps.forEach(function (b, k) { b.addEventListener('click', function () { go(k, true); }); });
   if (pauseBtn) {
-    if (reduced) pauseBtn.hidden = true;
     pauseBtn.addEventListener('click', function () {
       paused = !paused;
       hero.classList.toggle('paused', paused);
@@ -403,6 +405,6 @@
 
   hero.classList.add('live');
   measure();
-  update();        // starts the loop, unless the visitor asked for reduced motion
+  update();        // starts the loop
   go(0, true);     // running: the scattered particles gather into the microbe. Not running: draws it once, still.
 })();
