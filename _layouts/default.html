@@ -8,8 +8,8 @@
   <link rel="apple-touch-icon" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  {% comment %} A page with "lang: ko" in its front matter (the handbook) also loads the Korean font. {% endcomment %}
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700{% if page.lang == 'ko' %}&family=Noto+Sans+KR:wght@400;500;600;700{% endif %}&display=swap" rel="stylesheet">
+  {% comment %} A page with "lang: ko" (the handbook) or "korean: true" (Join, whose first block is Korean) in its front matter also loads the Korean font. {% endcomment %}
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700{% if page.lang == 'ko' or page.korean %}&family=Noto+Sans+KR:wght@400;500;600;700{% endif %}&display=swap" rel="stylesheet">
   {% comment %} ?v= changes with every build, so browsers never keep an old stylesheet after an update. {% endcomment %}
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
 </head>

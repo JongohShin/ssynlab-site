@@ -2,7 +2,7 @@
 
 전남대학교 시스템 및 합성생물학 연구실(SSyn Lab) 홈페이지 소스입니다. GitHub Pages가 이 폴더를 그대로 웹사이트로 만들어 줍니다. 별도 서버, 데이터베이스, 관리자 로그인이 없습니다.
 
-기존 WordPress 사이트(Cafe24)의 뉴스 22건, Lab life 사진, 구성원 사진, 논문 40편을 2026년 11월 5일에 옮겨 왔습니다. 2026년 12월 4일에 디자인을 다시 손봤습니다: 첫 화면의 움직이는 그림, 움직이는 아이콘으로 그린 Research 그림, 세로 사각형 구성원 사진, 그리고 사이트 전체를 영어로 통일했습니다(한국 학생용 핸드북 페이지만 한국어). Join 페이지에 구글 지도를 넣고, Craft에 있던 핸드북을 사이트 안의 `/handbook/` 페이지로 옮겼습니다. 그 직전 상태는 상위 폴더의 `ssynlab-site_20261204_before-redesign.zip`에 있습니다.
+기존 WordPress 사이트(Cafe24)의 뉴스 22건, Lab life 사진, 구성원 사진, 논문 40편을 2026년 11월 5일에 옮겨 왔습니다. 2026년 12월 4일에 디자인을 다시 손봤습니다: 첫 화면의 움직이는 그림, 움직이는 아이콘으로 그린 Research 그림, 세로 사각형 구성원 사진, 그리고 사이트 전체를 영어로 통일했습니다(한국 학생용 핸드북 페이지와, Join 페이지 맨 위의 "지원 방법"만 한국어). Join 페이지에 구글 지도를 넣고, Craft에 있던 핸드북을 사이트 안의 `/handbook/` 페이지로 옮겼습니다. 그 직전 상태는 상위 폴더의 `ssynlab-site_20261204_before-redesign.zip`에 있습니다.
 
 ## 폴더 구조
 
@@ -16,7 +16,7 @@
 | `_data/patents.yml` | 특허 목록 (비어 있으면 화면에 안 나옴) |
 | `_data/nav.yml` | 상단 메뉴 |
 | `index.html`, `research.html`, `people.html`, `publications.html`, `news.html`, `teaching.html`, `join.html` | 각 페이지 |
-| `handbook.html` | 연구실 및 대학원 진학 안내 핸드북 (한국어). Join 페이지 "How to apply"에서 연결됨 |
+| `handbook.html` | 연구실 및 대학원 진학 안내 핸드북 (한국어). Join 페이지 맨 위 "지원 방법"의 남색 상자에서 연결됨 |
 | `lab-life.html` | Lab life 사진 페이지 (상단 메뉴, Teaching 옆) |
 | `assets/img/` | 로고, 구성원 사진(`people/`), 뉴스 사진(`news/<글 이름>/`), Lab life 사진(`gallery/`) |
 | `assets/files/` | CV 등 내려받을 파일 |
@@ -43,6 +43,7 @@
 | CV 교체 | `assets/files/CV_Jongoh_Shin.pdf`를 같은 이름으로 덮어쓰기 |
 | Lab life 사진 추가 | 사진을 `assets/img/gallery/`에 넣고 `_data/gallery.yml`의 **맨 위**에 항목 추가(최근 사진이 위에 오도록, 날짜 없는 사진은 맨 아래). `date`(예: "Apr 2026")와 `title`(짧은 영어 한 줄)을 쓰면 사진 밑에 표시됨. 둘 다 생략 가능. 긴 변 1600 px 이하, 위치 정보(EXIF) 제거 |
 | 핸드북 내용 고치기 | `handbook.html`. Craft 문서(jongoh.craft.me/KPrkQX2p7L9d39)를 2026년 12월 4일에 옮긴 것이라, Craft 쪽을 고쳐도 사이트에는 반영되지 않습니다. 한쪽만 쓰는 것을 권장 |
+| 지원 방법 고치기 | `join.html` 맨 위의 한국어 부분(제목, 핸드북으로 가는 남색 상자, 1·2·3 단계). 그 아래 "Open positions"와 "Visit us"는 영어 |
 | 지도 위치 바꾸기 | `join.html`의 "Visit us" 부분. 지도와 링크 주소 안의 검색어(건물 이름)를 바꾸기 |
 | 로고 교체 | `assets/img/logo.png`. 그림 둘레의 빈 여백을 잘라낸 파일로 넣기 (여백이 있으면 로고가 작아 보임) |
 

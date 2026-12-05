@@ -3,14 +3,45 @@ layout: default
 title: Join the lab
 permalink: /join/
 description: How to join SSyn Lab as an undergraduate researcher, graduate student or postdoctoral researcher
+korean: true   # the "How to apply" block is in Korean; this loads the Korean web font (see _layouts/default.html)
 redirect_from:
   - /contact/
   - /cc/
 ---
-<section class="container page-head" style="padding-bottom: 56px">
-  <h1>Do research with us</h1>
-  <p class="lead" style="max-width: 800px">We measure with systems biology, learn with AI and build with synthetic biology. Here you can grow into a researcher who is at home with both experiments and data analysis.</p>
-  <p class="muted" style="margin-top: 16px; max-width: 800px">International applicants: email <a href="mailto:{{ site.lab.email }}">{{ site.lab.email }}</a> with your CV and a short statement of research interests.</p>
+{% comment %}
+"How to apply" comes first and is written in Korean, at the owner's request (2026-12-05): it is for students in Korea
+and leads to the Korean handbook (handbook.html). The link to the handbook is the navy block, made hard to miss on
+purpose. The rest of the page stays in English. Keep id="apply": the handbook and old links point to it.
+{% endcomment %}
+<section class="container page-head" id="apply" lang="ko" style="padding-bottom: 56px">
+  <h1>지원 방법</h1>
+
+  <a class="callout" href="{{ '/handbook/' | relative_url }}">
+    <span class="text">
+      <span class="kicker">지원하기 전에 먼저 읽어 주세요</span>
+      <span class="title">연구실 및 대학원 진학 관련 안내</span>
+      <span class="desc">실험생물학(학부), 학부 인턴십, 대학원 진학을 정리한 핸드북입니다.</span>
+    </span>
+    <span class="go">핸드북 읽기</span>
+  </a>
+
+  <div class="grid-3 snug" style="margin-top: 20px">
+    <div class="card outline step">
+      <p class="muted" style="font-weight: 700">1</p>
+      <h2 class="h3">이메일 보내기</h2>
+      <p class="body-text"><a href="mailto:{{ site.lab.email }}">{{ site.lab.email }}</a>로 메일을 보내 주세요. 제목은 “[SSyn Lab 지원] 이름, 지원 과정” 형식으로 적어 주세요.</p>
+    </div>
+    <div class="card outline step">
+      <p class="muted" style="font-weight: 700">2</p>
+      <h2 class="h3">서류 첨부</h2>
+      <p class="body-text">이력서(CV), 성적증명서, 관심 있는 연구 주제를 정리한 글 한 문단을 함께 보내 주세요.</p>
+    </div>
+    <div class="card outline step">
+      <p class="muted" style="font-weight: 700">3</p>
+      <h2 class="h3">면담</h2>
+      <p class="body-text">연구실을 방문해 연구 주제와 일정을 함께 이야기합니다.</p>
+    </div>
+  </div>
 </section>
 
 <section class="section short gray">
@@ -35,28 +66,7 @@ redirect_from:
 
 <section class="section">
   <div class="container">
-    <h2 id="apply">How to apply</h2>
-    {% comment %} The handbook is handbook.html, a Korean page for students in Korea. {% endcomment %}
-    <p class="body-text" style="margin: 12px 0 32px">Before you apply, please read the <a href="{{ '/handbook/' | relative_url }}">handbook on the lab and graduate school</a> (in Korean). It covers undergraduate experimental biology, undergraduate internships and graduate admission.</p>
-    <div class="grid-3 snug">
-      <div class="card outline step">
-        <p class="muted" style="font-weight: 700">1</p>
-        <h3>Send an email</h3>
-        <p class="body-text">Write to <a href="mailto:{{ site.lab.email }}">{{ site.lab.email }}</a> with the subject "[SSyn Lab application] your name, position".</p>
-      </div>
-      <div class="card outline step">
-        <p class="muted" style="font-weight: 700">2</p>
-        <h3>Attach documents</h3>
-        <p class="body-text">Send your CV, your transcript and one paragraph on the research topics that interest you.</p>
-      </div>
-      <div class="card outline step">
-        <p class="muted" style="font-weight: 700">3</p>
-        <h3>Meet</h3>
-        <p class="body-text">Visit the lab and talk with us about research topics and schedule.</p>
-      </div>
-    </div>
-
-    <div class="visit" id="visit">
+    <div class="visit" id="visit" style="margin-top: 0">
       <div class="where">
         <h2>Visit us</h2>
         <p style="margin-top: 20px">Room 422, Natural Science Building 1, Chonnam National University<br>77 Yongbong-ro, Buk-gu, Gwangju 61186, Korea</p>

@@ -34,6 +34,16 @@ Not checked:
 
 ## Log
 
+### 2026-12-05 · Join page: how to apply first, in Korean, with the handbook link made prominent
+
+The owner asked to delete the "Do research with us" part and the "International applicants" line, to move "How to apply" to the top and write it in Korean, and to highlight the link to the handbook (연구실 및 대학원 진학 관련 안내) so that the students concerned notice it and open it.
+
+- `join.html`: the page now starts with "지원 방법" as its title, then the handbook link as a navy block with a white "핸드북 읽기" pill (the whole block is the link), then the three steps in Korean (email with the subject "[SSyn Lab 지원] 이름, 지원 과정", documents, meeting). "Open positions" and "Visit us" follow, unchanged and in English.
+- The Korean wording of the steps is the assistant's translation of the earlier English text; the owner has not edited it.
+- `korean: true` in the page's front matter loads the Korean web font (`_layouts/default.html`); `.callout` is new in `assets/css/style.css`.
+- `handbook.html`: its English note said that the English guide is on the Join page; it now says that open positions and the address are there.
+- The menu item is still "Join us" and the page's browser title is still "Join the lab".
+
 ### 2026-12-05 · Drawings move for every visitor
 
 The owner opened the site in Edge on Windows and the drawings did not seem to move. Edge uses the same engine as Chrome, where they move; the only thing in the site that stopped every drawing at once was the visitor's "reduce motion" setting (`prefers-reduced-motion`), which on Windows is "Animation effects" (Settings > Accessibility > Visual effects) and is often off for speed or in remote desktop sessions. This was concluded from the code; it could not be tested on a Windows PC. Asked whether the drawings should move regardless of that setting, with the pause button kept, or stay still as before, the owner chose to make them move.
