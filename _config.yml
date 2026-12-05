@@ -43,9 +43,12 @@ defaults:
     values:
       layout: post
 
+# The notes for the owner and for agents are not pages of the site. Jekyll would copy them as they are, so keep them listed here.
 exclude:
   - README.md
   - CLAUDE.md
+  - AGENTS.md
+  - HISTORY.md
   - Gemfile
   - Gemfile.lock
   - scripts/

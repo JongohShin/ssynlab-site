@@ -1,6 +1,8 @@
 # CLAUDE.md
 
-Guidance for Claude (or any LLM) maintaining the SSyn Lab website.
+Guidance for Claude (or any LLM or coding agent) maintaining the SSyn Lab website.
+
+Read this file first, then `HISTORY.md`: what was changed, when and why, and what is still open. `README.md` is the owner's manual, in Korean. `AGENTS.md` only sends other agents here. Keep them current after every change (see "Keeping the records").
 
 ## What this is
 
@@ -9,12 +11,42 @@ Guidance for Claude (or any LLM) maintaining the SSyn Lab website.
 - Owner: Prof. Jongoh Shin, Department of Biological Sciences, Chonnam National University. Domain: www.ssynlab.net.
 - The site is live at https://www.ssynlab.net since 2026-12-04. The `CNAME` file in the root (one line, `www.ssynlab.net`) is what tells GitHub Pages the domain: never delete or change it, and keep `baseurl: ""` in `_config.yml`. DNS is managed by the owner at Cafe24 (records and their limits are in README.md, "공개와 도메인"); you cannot change DNS from here.
 - All content is in plain files: `_posts/` (news), `_data/*.yml` (publications, people, teaching, gallery, patents, nav), and the page files in the root. See README.md for the map.
+- The working copy is the `ssynlab-site` folder in the owner's Dropbox (`__Homepage/ssynlab-site`). It is a git repository whose `origin` is https://github.com/JongohShin/ssynlab-site (public, branch `main`). The parent folder `__Homepage` is not part of the repository: it holds the logo sources and the backups (`wordpress_backup_20261105.zip`, the WordPress original; `ssynlab-site_20261204_before-redesign.zip`, the site before the redesign).
 
-## Before you finish any change
+## Working with the owner
 
-1. Build: `JEKYLL_NO_BUNDLER_REQUIRE=true jekyll build` (or `bundle exec jekyll build`). It must finish with no errors.
-2. Check that every local link and image you added exists under `_site/`.
-3. Commit with a short message that says what changed (e.g. "Add news: KSBB 2026 fall meeting").
+- The owner writes in Korean: answer in Korean, in plain words (they are a biologist, not a web developer). The site itself stays in English (see "Design rules").
+- The usual round. The owner asks for a change in a sentence or two. You make it in this folder, check it in the local preview at desktop and phone width, show the result (a screenshot; before and after when that helps) and say in a few lines what you chose and why. You end by asking whether to publish ("이대로 사이트에 올릴까요?"). The owner answers "올려줘". Then you commit, push and check the live site.
+- Do not commit or push before the owner says so. A go-ahead covers the change it was given for, not the next one.
+- When a request leaves a choice open (which photos, how much smaller), take the sensible reading, apply it the same way on every page it concerns, and say what you picked so that the owner can correct it. They often answer with a small adjustment ("조금만 더").
+- Only the owner does these: passwords, logins, approvals and one-time codes; DNS changes at Cafe24; settings of the GitHub account. Give the exact steps instead.
+- The repository is public. Keep private files out of this folder. Commits use the GitHub noreply address set in this folder's git config, so that the owner's personal email stays out of the public history: do not change `user.email`.
+
+## Build, preview, publish
+
+Tools on the owner's Mac (installed 2026-12-04 with their OK): Ruby 3.3 from Homebrew at `/opt/homebrew/opt/ruby@3.3` (it is not on the PATH, and the system Ruby 2.6 is too old), the `github-pages` gems, the GitHub CLI `gh` signed in as `JongohShin`, and Python 3 with Pillow and PyYAML. Node.js is not installed.
+
+1. Build: `/opt/homebrew/opt/ruby@3.3/bin/bundle exec jekyll build --destination <a temporary folder outside Dropbox>`. It must finish with no errors. Always send the output outside this folder, because the folder is synced by Dropbox and a `_site/` here would be uploaded.
+2. Preview: the same command with `serve --port 4000` instead of `build`, then http://localhost:4000/. In the Claude desktop app this is the `ssynlab-site` entry in `../.claude/launch.json`. The server picks up edits by itself, except edits to `_config.yml`, which need a restart.
+3. Check the change at desktop width and at 375 px, and that no page scrolls sideways at 320 px. Check that every local link and image you added exists in the build output.
+4. Publish, only when the owner says so: `git add` the files you changed, commit with a short English message that says what changed (for example "Add news: KSBB 2026 fall meeting"), then `git push origin main`. GitHub Pages rebuilds in about a minute; `gh api repos/JongohShin/ssynlab-site/pages/builds/latest --jq '.commit[0:7] + " " + .status'` shows your commit and `built` when it is done.
+5. Check the live site after the build. GitHub Pages lets browsers keep a page for 10 minutes, so fetch with a throwaway query (`curl -s "https://www.ssynlab.net/people/?t=$RANDOM"`), and tell the owner to reload with Cmd+Shift+R if they still see the old version. The live HTML differs a little from a local build in the SEO meta tags (GitHub Pages runs an older jekyll-seo-tag), so compare the content, not the whole file.
+6. Record the change (next section).
+
+Things that have cost time before:
+
+- When the preview pane of the desktop app is not on screen, the page runs as a background page: CSS animations, `requestAnimationFrame` and smooth scrolling stall, and lazy images do not load. Measure the end state with a script instead of trusting a screenshot, and tell the owner plainly when you could not watch a motion.
+- Jekyll copies any file it does not recognise to the website as it is. A new note file in this folder must be added to `exclude` in `_config.yml`.
+
+## Keeping the records
+
+The owner asked on 2026-12-04 that the rules and the history be kept in this folder, so that a later session or another agent can look after the site without the conversation that came before. After every change:
+
+- `HISTORY.md`: add an entry at the top of the log with the date, what changed, why (in the owner's words when they gave a reason) and the commit. Put anything still undecided or waiting on the owner under "Open items", and take items out of there when they are settled.
+- `CLAUDE.md` (this file): when the owner decides something that should hold from now on, such as a design preference or a thing not to do, change the rule here in place. Do not leave the old rule standing beside the new one.
+- `README.md`: the owner's manual, in Korean. Update it when the way to do an everyday task changes (adding news, people, papers) or when the domain or publishing setup changes.
+
+`README.md`, `CLAUDE.md`, `AGENTS.md` and `HISTORY.md` are listed under `exclude` in `_config.yml`, so they are not part of the website. They are visible in the public GitHub repository, so write nothing private in them.
 
 ## Design rules (the owner cares about these)
 

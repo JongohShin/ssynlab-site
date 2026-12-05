@@ -1,0 +1,118 @@
+# HISTORY.md
+
+What was done to the SSyn Lab website, when and why. The rules that follow from these decisions are in `CLAUDE.md`; this file is the record behind them. "The owner" is Prof. Jongoh Shin. Dates are Korea time.
+
+How to keep it: add a new entry at the top of the log after every change (date, what, why, commit). Keep "Open items" true: add what is undecided or waiting on the owner, and remove what is settled.
+
+## Where things stand (2026-12-04)
+
+- The site is live at https://www.ssynlab.net, served by GitHub Pages from the `main` branch of https://github.com/JongohShin/ssynlab-site. HTTPS is enforced. `ssynlab.net`, `http://` and the old preview address `jongohshin.github.io/ssynlab-site` all forward to it.
+- The domain is registered at Cafe24, which also runs its DNS. The owner changes DNS there; the records and their limits are in `README.md`, "공개와 도메인".
+- The domain is verified in the owner's GitHub account (the Pages setting reports `protected_domain_state: verified`, and the `_github-pages-challenge-JongohShin` TXT record exists). Other GitHub accounts therefore cannot attach `ssynlab.net` or a subdomain of it to their own site, although the wildcard record `*.ssynlab.net` still exists at Cafe24. That TXT record must stay.
+- The old WordPress site still exists on the Cafe24 hosting account but no longer receives visitors. Its 44 old addresses forward to the matching new pages through `redirect_from`.
+- Content: 23 news posts, 40 papers (2015 to 2026), the PI and the current members, Teaching back to earlier semesters, 9 Lab life photos, the Korean handbook.
+
+## Open items
+
+Mention these when the work touches them. The owner has been told about each one, so do not press.
+
+Hosting and search (the steps are in `README.md`, "공개와 도메인 > 3. 남은 일"):
+
+1. Submit `https://www.ssynlab.net/sitemap.xml` to Google Search Console and Naver Search Advisor.
+2. Cancel the Cafe24 hosting only, and keep the domain registration at Cafe24. Right after cancelling, look at the Cafe24 DNS screen: the root A record and the `www` CNAME must still be there (the hosting connection may take its records with it), the wildcard `*.ssynlab.net` should be gone, and GitHub's other three A records can be tried again.
+
+Content the owner has not confirmed:
+
+3. The course code of AI Biology (Fall 2026). The site says `BIO8023`; the owner's calendar says `BI08023` (with a zero). Left as it was.
+4. English names that are the assistant's translations, not official ones: "AI Engineering Biology" (AI공학생물학), "Biology Laboratory 2" (생물실험2), and "CNU-Ajou University Joint Seminar of the Synthetic Biology Workforce Development Program" (전남대-아주대 합성생물학 인력양성사업 공동세미나) in the news post of 2026-12-04.
+5. The postdoc's line "KAIST InnoCORE program" under People. Research teams and "lab manager" were removed at the owner's request; this note was kept and the owner was asked whether to drop it too.
+6. The list "아직 채울 것" at the end of `README.md`: Scholar, ORCID and PubMed links, patents, the date of the last Lab life photo, one empty item in the handbook, a newer CV.
+
+Waiting for the owner's decision:
+
+7. Motion on Windows. On 2026-12-05 the owner opened the site in Edge on Windows and the drawings did not seem to move. Edge uses the same engine as Chrome, where they move, and the only thing in the site that stops every drawing at once is the visitor's "reduce motion" setting (`prefers-reduced-motion`): `.ico * { animation: none }` in `assets/css/style.css`, and `reduced` in `assets/js/hero.js`, which also hides the pause button. On Windows that setting is "Animation effects" (Settings > Accessibility > Visual effects), which is often off for speed or in remote desktop sessions, not only for accessibility. This could not be tested on a Windows PC from here. The owner was asked whether the drawings should move regardless of that setting (keeping the pause button on the home page) or stay still as now. Until they answer, leave the behaviour as it is.
+
+Not checked:
+
+8. Publications year bars: every state was measured in the preview, but the motion itself (bars growing, the number counting up, smooth scrolling) was not watched, because the preview pane was not on screen. The owner was told and has not reported a problem.
+
+## Log
+
+### 2026-12-04 · Records for later sessions and other agents (pushed 2026-12-05)
+
+The owner asked that the guidance and the history be saved in this folder so that another session or agent can manage the site easily.
+
+- New: this file, and `AGENTS.md`, which points other agents to `CLAUDE.md`.
+- `CLAUDE.md` gained "Working with the owner", "Build, preview, publish" and "Keeping the records". The old step "commit when you finish" was replaced: commits and pushes wait for the owner's word.
+- `README.md` (Korean) explains the four note files and how to hand the folder to an assistant.
+- `_config.yml` excludes `AGENTS.md` and `HISTORY.md` from the website.
+- The parent folder `__Homepage` (outside the repository) got a short `CLAUDE.md` that sends a session started there to this folder.
+- Found while checking: the domain is now verified on GitHub (see "Where things stand"). `README.md` was updated to say so.
+
+### 2026-12-04 · Tighter spacing (`742a199`, `5e76da8`)
+
+The owner sent a screenshot of the People page and asked for less space between the menu bar and the page title, then for "a little more", then for less space between the blocks of every page "to raise the amount of information".
+
+- Above a page title: 104 px, then 64, then 48 (phones: 64, then 48, then 36). Applied to every page title, including news posts, so that titles do not jump when moving between pages.
+- Between blocks, about a quarter less everywhere: sections 96 to 72 px, short gray bands 88 to 64, phone sections 64 to 48, under a page title 56 to 40, table rows 16 to 12, between papers 24 to 20, between publication years 48 to 36, People group titles 64 to 48, People photo rows 40 to 32, plus the matching inline values in the page files.
+- Pages became 3 to 10 percent shorter at 1024 px wide (News and Teaching the most).
+- Left alone: the dark hero on the home page, the padding inside the Research figures, the type sizes.
+
+### 2026-12-04 · People photos with slightly rounded corners (`a9a916a`)
+
+The owner asked for the photos to be rounded a little. People photos went from 4 px to 12 px corners (8 px for the small photos on phones). "Photos" was read as the People photos; Lab life photos (20 px) and news photos (16 px) were already round and were not touched. Earlier the same day the owner had asked for almost square corners and no circles, so keep it at "a little".
+
+### 2026-12-04 · Publications: year bars (`142897e`)
+
+The owner asked for an idea for Publications that is interactive and animated without taking much room. The assistant proposed a strip of bars in place of the row of year links, with the year in view marked while scrolling; the owner said to build it.
+
+- One bar per year, as tall as that year's number of papers, worked out from `_data/publications.yml` at build time. The sentence above reads "40 papers since 2015."
+- `assets/js/publications.js`: pointing at a bar shows that year's count; pressing a bar shows only that year ("Show all years" undoes it); the total counts up once on load; on screens at least 900 px wide and 700 px tall the strip sticks to the top and marks the year being read.
+- Up to 760 px wide only the first and last year are written under the bars. Without JavaScript each bar is a plain link to its year. Motion is off for reduced motion.
+- Decisions made while testing: each link fills its whole column so that a press between two bars still lands on one; whether the strip is stuck is read from its position on scroll rather than from an IntersectionObserver; the count-up ends on the real total by a timer even if the browser draws no frames.
+- The strip is about 50 px taller than the row of links it replaced.
+
+### 2026-12-04 · News: CNU-Ajou joint seminar (`57b3704`)
+
+The owner sent the poster of the 전남대-아주대 합성생물학 인력양성사업 공동세미나 (2026-12-04, Chonnam National University) and asked for a news post. Post `_posts/2026-12-04-cnu-ajou-joint-seminar-2026.md` with the poster as its image. The talk title is taken from the poster; the English name of the event is a translation (open item 4).
+
+### 2026-12-04 · Research text shortened (`729e72b`)
+
+The owner quoted the two paragraphs of the AI area, which named specific models and methods, and said that this much detail is not needed: describe the concept only, briefly. Each of the three areas now has one paragraph of two sentences. The AI card on the home page was shortened to match. Rule in `CLAUDE.md`, "Research text".
+
+### 2026-12-04 · People, Teaching, Lab life (`a8625cf`)
+
+- People photos got a thin gray line (1 px). The owner asked what a border would look like; the assistant recommended thin and gray, because most photos are ID photos with a white background.
+- The owner asked for the team of every student and the label "lab manager" to be removed. Under a name the page now shows role, "Since ...", and an optional `note`.
+- Teaching, Fall 2026: added "AI Engineering Biology" (GR26492, graduate) at the owner's request, and "Biology Laboratory 2" (CLT0092) after the owner asked to check their calendar for the lab course. Codes come from the owner's Google Calendar.
+- Lab life: newest photos first, at the owner's request. Photos without a date stay last.
+
+### 2026-12-04 · Domain connected (`818fd13`)
+
+The owner said that @ssynlab.net mail is not used and asked how to change the DNS at Cafe24, then changed it themself: root A record to `185.199.108.153`, `www` CNAME to `jongohshin.github.io`.
+
+- Site side: the `CNAME` file (`www.ssynlab.net`), `baseurl: ""`, the custom domain in the Pages settings, HTTPS enforced. The certificate covers `www.ssynlab.net` and `ssynlab.net`.
+- Checked afterwards: every page and file loads over HTTPS, nothing points at the preview address any more, and all 44 old WordPress addresses forward to the right new page.
+- Limits found at Cafe24 while the domain is connected to the hosting account: only one root A record can exist (GitHub's other three could not be added), and the wildcard record `*.ssynlab.net` cannot be selected or deleted. One A record is enough here, because `www` is the main address and reaches GitHub through the CNAME.
+- For a few minutes after the DNS change, before the site side was set, the domain showed GitHub's 404 page and a certificate warning.
+
+### 2026-12-04 · First publish to GitHub (`399be35`, `13546da`, `d095464`)
+
+With the owner's OK, Ruby 3.3 and the GitHub CLI were installed on the Mac, and the folder became a git repository pushed to a new public repository (free accounts need a public repository for Pages). The site was first shown at `jongohshin.github.io/ssynlab-site` with a temporary `baseurl`, so that the owner could look at it before touching the domain.
+
+### 2026-12-04 · Redesign with the owner
+
+Done before the first commit, so there are no commits for it. The site as it was before is in `ssynlab-site_20261204_before-redesign.zip` in the parent folder. The owner's decisions from that day are the dated notes in `CLAUDE.md`:
+
+- Home: a dark band with a particle animation (microbe, ring of data, neural network, DNA helix) and a two-sentence headline.
+- Research: figures drawn from small moving icons instead of text boxes. Lighter shades of the navy are allowed in drawings only.
+- People: 3:4 portrait photos shown whole and small, not circles and not tight crops.
+- The whole site in English, Korean names included. Korean stays only in the old addresses, `README.md` and the handbook.
+- Handbook: copied from the owner's Craft document into `/handbook/`, the one Korean page, linked from Join.
+- Join: an embedded Google map with links to Google Maps, Naver Map and KakaoMap.
+- Lab life: moved into the main menu, with a short date and title under each photo.
+- Four type sizes only, one accent color, every page usable from 320 px wide.
+
+### 2026-11-05 to 2026-11-29 · Moved from WordPress
+
+The content of the WordPress site at Cafe24 was moved into this Jekyll site: 22 news posts, the Lab life photos, the people photos and 40 papers, with `redirect_from` on every page and post so that old addresses keep working. Backups in the parent folder: `wordpress_backup_20261105.zip` (the WordPress original) and `ssynlab-site_20261105.zip`.
