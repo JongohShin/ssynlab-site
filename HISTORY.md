@@ -34,6 +34,15 @@ Not checked:
 
 ## Log
 
+### 2026-12-10 · EBKU meeting report linked in the March 2026 UK-Korea Engineering Biology post
+
+In `_posts/2026-03-23-uk-korea-engineering-biology-2026.md`, at the owner's request:
+
+- Added a bullet linking the EBKU report "Second Annual Meeting of the Engineering Biology Korea UK (EBKU) partnership" (https://www.ebku.org/en/news/second-annual-meeting-korea-2026).
+- Added a bullet saying that Chonnam National University was welcomed as a new partner of the EBKU partnership at this meeting (the EBKU page names it among the new partners).
+- Fixed the typo "Dajeon" to "Daejeon".
+- The EBKU page gives Mar 24 to 27, 2026; the post says Mar 23 to 26. The owner chose to keep the post's own dates.
+
 ### 2026-12-05 · Join page: how to apply first, in Korean, with the handbook link made prominent
 
 The owner asked to delete the "Do research with us" part and the "International applicants" line, to move "How to apply" to the top and write it in Korean, and to highlight the link to the handbook (연구실 및 대학원 진학 관련 안내) so that the students concerned notice it and open it.
