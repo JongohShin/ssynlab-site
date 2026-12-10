@@ -1,8 +1,21 @@
 # Patents section on the Publications page. It stays hidden while this list is empty.
-# Example:
-# - year: 2025
-#   title: "Method for ..."
-#   inventors: "J. Shin, ..."
-#   number: "10-2025-0000000"
-#   status: Registered   # or Filed
-[]
+# Newest first. inventors: wrap the lab PI in <b></b>. status: Granted, or Published application (not yet granted).
+# year: grant year for a granted patent, publication year for an application. url: the Google Patents page.
+- year: 2025
+  title: "Compounds with nematicidal activity to pinewood nematode <i>Bursaphelenchus xylophilus</i>"
+  inventors: "B.-K. Cho, S. Hwang, H. Kim, J. Seong, and <b>J. Shin</b>"
+  number: "US 12,389,907 B2"
+  status: Granted
+  url: "https://patents.google.com/patent/US12389907B2/en"
+- year: 2025
+  title: "Systems and methods for formulating growth media"
+  inventors: "<b>J. Shin</b> and B.O. Palsson"
+  number: "WO 2025/171112 A2"
+  status: Published application
+  url: "https://patents.google.com/patent/WO2025171112A2/en"
+- year: 2022
+  title: "Microorganisms with enhanced carbon monoxide availability and use thereof"
+  inventors: "B.-K. Cho, Y. Song, <b>J. Shin</b>, S. Jin, and S. Kang"
+  number: "US 11,525,122 B2"
+  status: Granted
+  url: "https://patents.google.com/patent/US11525122B2/en"

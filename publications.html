@@ -84,7 +84,7 @@ redirect_from:
     <div class="items">
       {% for t in site.data.patents %}
       <div class="pub">
-        <p class="t">{{ t.title }}</p>
+        {% if t.url %}<a class="t" href="{{ t.url }}">{{ t.title }}</a>{% else %}<p class="t">{{ t.title }}</p>{% endif %}
         <p class="a">{{ t.inventors }}</p>
         <p class="j">{{ t.number }}, {{ t.status }}, {{ t.year }}</p>
       </div>

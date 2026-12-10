@@ -34,6 +34,16 @@ Not checked:
 
 ## Log
 
+### 2026-12-10 · Patents on the Publications page
+
+The owner sent three Google Patents links and asked for them on the site. They went into `_data/patents.yml`, which feeds the Patents section at the bottom of the Publications page (hidden while the list was empty). Newest first; inventors as on Google Patents, abbreviated like the papers, PI in bold:
+
+- US 12,389,907 B2 (granted 2025-08-19, KAIST), nematicidal compounds against *Bursaphelenchus xylophilus*.
+- WO 2025/171112 A2 (published 2025-08-14, University of California), growth media formulation. Not granted, so its status reads "Published application".
+- US 11,525,122 B2 (granted 2022-12-13, KAIST), microorganisms with enhanced carbon monoxide availability.
+
+The year shown is the grant year, or the publication year for the application. `publications.html` now links a patent's title to its Google Patents page when the entry has a `url`, as paper titles link to their DOI. Patents was taken off the "아직 채울 것" list in README.md. No local Jekyll build: Ruby 3.3 is no longer at `/opt/homebrew/opt/ruby@3.3` on the owner's Mac; the section was previewed by inserting the same markup into the live Publications page.
+
 ### 2026-12-10 · EBKU meeting report linked in the March 2026 UK-Korea Engineering Biology post
 
 In `_posts/2026-03-23-uk-korea-engineering-biology-2026.md`, at the owner's request:

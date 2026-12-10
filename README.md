@@ -117,7 +117,6 @@ macOS에 기본으로 들어 있는 Ruby(2.6)로는 설치되지 않습니다. R
 ## 아직 채울 것
 
 - `_data/people.yml`의 `scholar`, `orcid`, `pubmed` 주소 (넣으면 People과 Publications에 링크가 생김)
-- `_data/patents.yml` 특허 목록 (기존 사이트의 Patents 탭은 비어 있었음)
 - Lab life의 마지막 사진(모래 위 SSYN)은 찍은 날짜를 확인하지 못해 `date`가 비어 있음
 - 핸드북 "왜 시간과 노력이 많이 들까요?"의 첫 항목 "멀티오믹스(Multi-omics) 연구"는 원문에 설명이 비어 있어 제목만 있음
 - CV는 기존 사이트의 2025년 2월 버전. 최신본으로 교체 권장
