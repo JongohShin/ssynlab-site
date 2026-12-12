@@ -1,0 +1,20 @@
+{% comment %}
+The header logo, drawn in SVG so that it can move (2026-12-12). The still parts are three small files in
+assets/img/logo/ (base.svg: the letters and the stem of the b; strand.svg: the duck and DNA line;
+inner.svg: the yellow DNA and its rungs). The ring of the "b" is drawn here, so that it can turn slowly
+(CSS, .logo-ring). The first page a visitor opens in a browser session also draws the line in: the script
+in header.html lays the mask below over strand.svg and runs the stroke along the line. Without JavaScript
+the logo is simply complete. assets/img/logo.png is the same logo as a picture, for link previews.
+{% endcomment %}
+<svg class="logo-mark" viewBox="0 0 1320 336" width="173" height="44" role="img" aria-label="SSyn Lab">
+  <defs>
+    <mask id="logo-draw" maskUnits="userSpaceOnUse" x="0" y="0" width="480" height="336">
+      <path class="logo-trace" pathLength="100" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" d="M8.2 213.3 22.9 208.4 40.8 208.0 45.5 208.7 62.3 213.9 83.6 225.2 89.3 233.0 94.7 236.8 113.8 256.8 123.3 265.3 145.4 283.5 153.4 287.4 169.4 297.4 193.7 308.7 214.1 315.2 236.5 318.9 254.1 320.0 273.9 317.3 290.2 313.1 298.8 309.8 316.9 300.4 326.3 294.1 341.2 281.8 346.5 274.1 355.1 267.6 367.0 253.6 383.3 231.3 386.0 226.4 388.4 219.4 392.1 215.0 403.4 210.6 418.7 208.4 432.4 203.0 443.1 197.3 454.4 188.5 456.9 185.6 460.8 179.2 462.3 174.8 462.3 169.4 460.6 164.1 458.0 161.4 452.8 159.5 449.0 159.0 441.7 160.6 434.6 165.4 420.6 179.6 408.2 195.4 404.9 205.1 401.1 210.6 398.8 212.2 395.2 213.2 381.6 215.0 346.6 215.0 301.6 210.1 294.7 210.0 269.2 206.3 259.1 204.2 244.8 199.9 223.7 190.6 210.4 181.7 199.7 171.6 193.2 162.2 188.5 149.2 188.5 130.6 194.4 109.0 197.9 87.5 198.0 73.5 196.5 63.2 193.9 54.2 186.0 39.5 176.5 29.5 166.4 22.4 156.9 18.6 146.0 16.0 127.9 16.0 117.8 18.4 107.6 22.6 96.1 31.0 91.8 35.2 87.4 41.4 82.7 54.4 80.9 70.7 79.4 73.6 71.6 76.3 62.2 82.5 50.4 87.9 35.9 91.3 33.7 92.8 32.4 95.2 32.5 98.8 35.0 103.8 37.9 106.1 44.7 109.1 52.7 111.4 82.6 116.6 92.5 119.2 100.2 122.3 106.4 126.6 111.3 131.5 115.6 137.7 117.3 143.0 119.0 154.3 116.5 169.3 113.8 178.1 103.9 200.0 78.2 243.0 74.2 251.4 70.6 262.9 70.0 278.6 70.7 283.4 73.1 290.4 77.1 296.7 84.1 303.3 92.4 307.4 101.8 308.8 113.1 307.3 125.1 302.7 137.1 295.3 140.8 292.2 144.7 287.0 153.5 282.6 158.8 277.2 171.0 268.0 183.8 260.3 200.8 253.1 222.2 246.8 237.1 244.1 247.1 244.0 254.6 243.0 277.2 244.0 296.7 247.7 317.1 254.0 329.9 259.2 342.9 266.4 361.3 279.1 372.5 288.5 385.9 302.9 403.6 327.0"/>
+    </mask>
+    <clipPath id="logo-ring-clip"><rect x="1209" y="130" width="111" height="150"/></clipPath>
+  </defs>
+  <image href="{{ '/assets/img/logo/base.svg' | relative_url }}" width="1320" height="336"/>
+  <image class="logo-inner" href="{{ '/assets/img/logo/inner.svg' | relative_url }}" width="1320" height="336"/>
+  <image class="logo-strand" href="{{ '/assets/img/logo/strand.svg' | relative_url }}" width="1320" height="336"/>
+  <g clip-path="url(#logo-ring-clip)"><g class="logo-ring"><circle cx="1251.36" cy="203.86" r="51.17" fill="none" stroke="#172C68" stroke-width="15.35"/><path fill="#FCCC00" d="M1309.09 217.61A59.35 59.35 0 0 1 1289.03 249.72L1278.65 237.09A43.0 43.0 0 0 0 1293.19 213.83ZM1255.29 263.08A59.35 59.35 0 0 1 1213.05 249.19L1223.61 236.70A43.0 43.0 0 0 0 1254.21 246.77ZM1209.39 161.89A59.35 59.35 0 0 1 1279.59 151.65L1271.81 166.04A43.0 43.0 0 0 0 1220.95 173.45ZM1306.39 181.63A59.35 59.35 0 0 1 1310.70 204.90L1294.35 204.61A43.0 43.0 0 0 0 1291.23 187.75Z"/></g></g>
+</svg>

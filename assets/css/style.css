@@ -66,8 +66,20 @@ p { margin: 0; }
   gap: 12px 32px; padding-top: 14px; padding-bottom: 14px;
 }
 .site-header .logo { display: block; line-height: 0; }
-/* logo.png is cropped close to the artwork, so this height is the height of the drawing itself. */
-.site-header .logo img { height: 44px; width: auto; }
+/* The logo (_includes/logo.html) is cropped close to the artwork, so this height is the height of the drawing itself. */
+.site-header .logo svg { display: block; height: 44px; width: auto; overflow: hidden; }
+/* Logo motion: the ring of the "b" turns once every 30 s; on the first page of a visit the duck and DNA line
+   draw in (script in header.html), and the yellow DNA fades in as the line closes. */
+.logo-ring { transform-box: view-box; transform-origin: 1251.36px 203.86px; animation: logo-turn 30s linear infinite; }
+.js .logo-mark:not(.on) .logo-ring { animation-play-state: paused; }
+.logo-trace { stroke-dasharray: 100; stroke-dashoffset: 0; }
+.logo-wait .logo-trace { stroke-dashoffset: 100; }
+.logo-wait .logo-inner { opacity: 0; }
+.logo-drawing .logo-trace { animation: logo-trace 1.1s ease-in-out both; }
+.logo-drawing .logo-inner { animation: logo-fade 0.5s ease 0.75s both; }
+@keyframes logo-turn { to { transform: rotate(360deg); } }
+@keyframes logo-trace { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes logo-fade { from { opacity: 0; } }
 .site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; }
 .site-nav a { color: var(--text); text-decoration: none; padding: 10px 0; }
 .site-nav a:hover { color: var(--navy); }
@@ -511,7 +523,7 @@ section:lang(ko) { line-height: 1.7; }
   .container { padding-left: 16px; padding-right: 16px; }
   .hero { padding-top: 72px; padding-bottom: 64px; }
   .hero-copy h1 { font-size: 32px; }
-  .site-header .logo img { height: 40px; }
+  .site-header .logo svg { height: 40px; }
   .page-head, .post-head { padding-top: 36px; }
   .section, .section.short { padding: 48px 0; }
   .section.tight-top { padding-top: 0; }

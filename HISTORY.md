@@ -4,7 +4,7 @@ What was done to the SSyn Lab website, when and why. The rules that follow from 
 
 How to keep it: add a new entry at the top of the log after every change (date, what, why, commit). Keep "Open items" true: add what is undecided or waiting on the owner, and remove what is settled.
 
-## Where things stand (2026-12-05)
+## Where things stand (2026-12-12)
 
 - The site is live at https://www.ssynlab.net, served by GitHub Pages from the `main` branch of https://github.com/JongohShin/ssynlab-site. HTTPS is enforced. `ssynlab.net`, `http://` and the old preview address `jongohshin.github.io/ssynlab-site` all forward to it.
 - The domain is registered at Cafe24, which also runs its DNS. The owner changes DNS there; the records and their limits are in `README.md`, "공개와 도메인".
@@ -35,6 +35,17 @@ Not checked:
 7. Publications year bars: every state was measured in the preview, but the motion itself (bars growing, the number counting up, smooth scrolling) was not watched, because the preview pane was not on screen. The owner was told and has not reported a problem.
 
 ## Log
+
+### 2026-12-12 · Teaching lead line removed; header logo made to move
+
+The owner asked to remove the line "Courses taught by Jongoh Shin at Chonnam National University, from general biology to AI for biology." from the Teaching page, and asked whether the lab logo could move.
+
+- `teaching.html`: the lead paragraph is gone. The page head keeps its usual spacing (as on People, which has no lead either).
+- Header logo: now an SVG (`_includes/logo.html`, `assets/img/logo/base.svg`, `strand.svg`, `inner.svg`) instead of `logo.png`. The vector original (`__Homepage/로고/원본.pdf` in the owner's Dropbox) could not be downloaded in the cloud session, so the parts were traced from `logo.png`; at full size they differ from the PNG by under a pixel along the edges. The ring of the "b" is redrawn as a circle with four yellow sectors at the angles measured from the PNG, clipped at the stem of the b so that it can turn behind it.
+- Motion, as the assistant proposed and showed the owner in a preview before publishing: on the first page of a browser session the duck and DNA line draw themselves in (1.1 s) and the yellow DNA fades in; on every page the ring of the "b" turns once every 30 s, paused while the header is off screen. Later pages in the same session do not replay the drawing, so that it does not repeat on every click. Without JavaScript the logo is complete and only the ring turns.
+- `logo.png` stays as the link preview logo (`logo:` in `_config.yml`).
+- Previewed in a cloud Chromium (the owner's Mac was not used): desktop, 375 px, 901 px header, and no sideways scrolling at 320 px on every page. The owner's Dropbox working copy needs a `git pull` before the next local edit.
+- Commit: see the log of `main` ("Teaching: remove lead line; header: animated SVG logo").
 
 ### 2026-12-12 · ASBA 2026 post: group photo added
 

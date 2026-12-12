@@ -20,12 +20,13 @@
   </main>
   {% include footer.html %}
   {% comment %}
-  Drawings (svg.ico) only move while they are on screen: the "on" class lets their CSS animations run.
+  Drawings (svg.ico) and the ring of the header logo (svg.logo-mark) only move while they are on screen:
+  the "on" class lets their CSS animations run.
   Without this script, or in a browser without IntersectionObserver, they simply keep moving.
   {% endcomment %}
   <script>
     (function () {
-      var icons = document.querySelectorAll('svg.ico');
+      var icons = document.querySelectorAll('svg.ico, svg.logo-mark');
       if (!icons.length) return;
       if (!('IntersectionObserver' in window)) {
         for (var i = 0; i < icons.length; i++) icons[i].classList.add('on');
