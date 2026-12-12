@@ -28,13 +28,17 @@ Content the owner has not confirmed:
 5. The postdoc's line "KAIST InnoCORE program" under People. Research teams and "lab manager" were removed at the owner's request; this note was kept and the owner was asked whether to drop it too.
 6. The list "아직 채울 것" at the end of `README.md`: Scholar, ORCID and PubMed links, patents, the date of the last Lab life photo, one empty item in the handbook, a newer CV.
 
-8. ASBA 2026 post (`_posts/2026-12-12-asba-2026.md`): written before the talk. After Dec 13 the owner will add photos; change "will give" to "gave" then and add `image:` to the front matter.
+8. ASBA 2026 post (`_posts/2026-12-12-asba-2026.md`): written before the talk. The group photo is in (`1.jpg`). After the talk on Dec 13, change "will give" to "gave"; the owner may add more photos (`2.jpg`, ...).
 
 Not checked:
 
 7. Publications year bars: every state was measured in the preview, but the motion itself (bars growing, the number counting up, smooth scrolling) was not watched, because the preview pane was not on screen. The owner was told and has not reported a problem.
 
 ## Log
+
+### 2026-12-12 · ASBA 2026 post: group photo added
+
+The owner asked, the same afternoon, for the conference group photo to be added to `_posts/2026-12-12-asba-2026.md`, and confirmed that a photo showing the other attendees is fine. The photo from the owner's Dropbox (2060 x 1150, no EXIF) was resized to 1600 x 893 and saved as `assets/img/news/asba-2026/1.jpg`. It is under the bullet points and is the post's `image:`. No visible caption, as in the other posts; the alt text is "ASBA 2026 group photo". The body still says "will give" (open item 8).
 
 ### 2026-12-12 · News: 6th ASBA Annual Conference, written before the talk
 
