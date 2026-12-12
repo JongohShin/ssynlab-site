@@ -1,11 +1,13 @@
 {% comment %}
 The header logo, drawn in SVG so that it can move (2026-12-12). The still parts are three small files in
-assets/img/logo/ (base.svg: the letters and the stem of the b; strand.svg: the duck and DNA line;
-inner.svg: the yellow DNA and its rungs). The ring of the "b" is drawn here, so that it can turn slowly
+assets/img/logo/ (letters.svg: the six big letters s, s, y, n, L and "a with the stem of the b",
+as g1 to g6, placed with <use> so that some can move; strand.svg: the duck and DNA line; inner.svg: the
+yellow DNA and its rungs). The small DESIGN GENOME line was taken out at the owner's request. The ring of the "b" is drawn here, so that it can turn slowly
 (CSS, .logo-ring). The duck and DNA line is drawn in again and again on every page (CSS, .logo-trace):
 the mask below runs a stroke along the centre of the line, which draws it in, holds it, then wipes it
 away from its start, every 10 s. The yellow DNA fades in and out with it. Without CSS animation the
-logo is simply complete. assets/img/logo.png is the same logo as a picture, for link previews.
+logo is simply complete. While the line holds, three letters take turns (CSS): the y bounces
+(.logo-y), the L tips and swings back (.logo-L), and the ring of the b spins one extra turn (.logo-whirl). assets/img/logo.png is the same logo as a picture, for link previews.
 {% endcomment %}
 <svg class="logo-mark" viewBox="0 0 1320 336" width="173" height="44" role="img" aria-label="SSyn Lab">
   <defs>
@@ -14,8 +16,12 @@ logo is simply complete. assets/img/logo.png is the same logo as a picture, for 
     </mask>
     <clipPath id="logo-ring-clip"><rect x="1209" y="130" width="111" height="150"/></clipPath>
   </defs>
-  <image href="{{ '/assets/img/logo/base.svg' | relative_url }}" width="1320" height="336"/>
+  <use href="{{ '/assets/img/logo/letters.svg' | relative_url }}#g1"/>
+  <use href="{{ '/assets/img/logo/letters.svg' | relative_url }}#g2"/>
+  <use class="logo-y" href="{{ '/assets/img/logo/letters.svg' | relative_url }}#g3"/>
+  <use href="{{ '/assets/img/logo/letters.svg' | relative_url }}#g4"/>
+  <use class="logo-L" href="{{ '/assets/img/logo/letters.svg' | relative_url }}#g5"/>
   <image class="logo-inner" href="{{ '/assets/img/logo/inner.svg' | relative_url }}" width="1320" height="336"/>
   <image class="logo-strand" mask="url(#logo-draw)" href="{{ '/assets/img/logo/strand.svg' | relative_url }}" width="1320" height="336"/>
-  <g clip-path="url(#logo-ring-clip)"><g class="logo-ring"><circle cx="1251.36" cy="203.86" r="51.17" fill="none" stroke="#172C68" stroke-width="15.35"/><path fill="#FCCC00" d="M1309.09 217.61A59.35 59.35 0 0 1 1289.03 249.72L1278.65 237.09A43.0 43.0 0 0 0 1293.19 213.83ZM1255.29 263.08A59.35 59.35 0 0 1 1213.05 249.19L1223.61 236.70A43.0 43.0 0 0 0 1254.21 246.77ZM1209.39 161.89A59.35 59.35 0 0 1 1279.59 151.65L1271.81 166.04A43.0 43.0 0 0 0 1220.95 173.45ZM1306.39 181.63A59.35 59.35 0 0 1 1310.70 204.90L1294.35 204.61A43.0 43.0 0 0 0 1291.23 187.75Z"/></g></g>
+  <g><use href="{{ '/assets/img/logo/letters.svg' | relative_url }}#g6"/><g clip-path="url(#logo-ring-clip)"><g class="logo-whirl"><g class="logo-ring"><circle cx="1251.36" cy="203.86" r="51.17" fill="none" stroke="#172C68" stroke-width="15.35"/><path fill="#FCCC00" d="M1309.09 217.61A59.35 59.35 0 0 1 1289.03 249.72L1278.65 237.09A43.0 43.0 0 0 0 1293.19 213.83ZM1255.29 263.08A59.35 59.35 0 0 1 1213.05 249.19L1223.61 236.70A43.0 43.0 0 0 0 1254.21 246.77ZM1209.39 161.89A59.35 59.35 0 0 1 1279.59 151.65L1271.81 166.04A43.0 43.0 0 0 0 1220.95 173.45ZM1306.39 181.63A59.35 59.35 0 0 1 1310.70 204.90L1294.35 204.61A43.0 43.0 0 0 0 1291.23 187.75Z"/></g></g></g></g>
 </svg>

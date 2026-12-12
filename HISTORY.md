@@ -36,6 +36,10 @@ Not checked:
 
 ## Log
 
+### 2026-12-12 · Header logo: DESIGN GENOME removed; three letters move while the line holds
+
+Right after the repeating logo went live, the owner asked for the letters to move while the duck and DNA line stand still ("오리dna선이 안움직이는 시간동안은 글씨에 애니메이션 줘도 될 듯"). A first try, a small wave through all the letters, was shown in a preview and not published: the owner asked for the DESIGN GENOME line to be removed, and for livelier motion that need not involve every letter. The big letters were split out of `base.svg` into `letters.svg` (`#g1` to `#g6`), placed with `<use>`, and `base.svg` (which then held only DESIGN GENOME) was deleted. In each 10 s round, while the line holds, the y bounces twice (about 2.5 s in), the L tips back and swings upright (about 3.6 s in), and the ring of the b spins one extra turn (about 5 s in). Commit: see the log of main ("Header logo: drop DESIGN GENOME; y, L and b move while the line holds").
+
 ### 2026-12-12 · Header logo: the drawing now repeats on every page
 
 After the moving logo went live, the owner asked for its animation to keep repeating, whichever page the visitor is on ("랩로고 애니메이션은 계속 반복되면 좋을거 같은데 어느 페이지에 있든"). The once-per-session script in `header.html` is gone; the mask on the duck and DNA line is now always on, and a 10 s CSS loop draws the line in (about 1.2 s), holds it, wipes it away from its start (about 1.1 s) and starts again, with the yellow DNA fading in and out alongside. The ring still turns once every 30 s. Everything pauses while the header is off screen. Commit: see the log of main ("Header logo: repeat the drawing on every page").

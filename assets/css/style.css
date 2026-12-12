@@ -68,8 +68,7 @@ p { margin: 0; }
 .site-header .logo { display: block; line-height: 0; }
 /* The logo (_includes/logo.html) is cropped close to the artwork, so this height is the height of the drawing itself. */
 .site-header .logo svg { display: block; height: 44px; width: auto; overflow: hidden; }
-/* Logo motion: the ring of the "b" turns once every 30 s; on the first page of a visit the duck and DNA line
-   draw in (script in header.html), and the yellow DNA fades in as the line closes. */
+/* Logo motion: the ring of the "b" turns once every 30 s. */
 .logo-ring { transform-box: view-box; transform-origin: 1251.36px 203.86px; animation: logo-turn 30s linear infinite; }
 /* The duck and DNA line draws in (about 1 s), stays, wipes away from its start and draws in again, every 10 s,
    on every page; the yellow DNA fades with it. Owner's request, 2026-12-12. */
@@ -77,13 +76,40 @@ p { margin: 0; }
 .logo-inner { animation: logo-fade 10s infinite; }
 .js .logo-mark:not(.on) .logo-ring,
 .js .logo-mark:not(.on) .logo-trace,
-.js .logo-mark:not(.on) .logo-inner { animation-play-state: paused; }
+.js .logo-mark:not(.on) .logo-inner,
+.js .logo-mark:not(.on) .logo-y,
+.js .logo-mark:not(.on) .logo-L,
+.js .logo-mark:not(.on) .logo-whirl { animation-play-state: paused; }
+/* While the line holds, three letters take turns, once a round (owner's request, 2026-12-12: livelier,
+   but not every letter): the y bounces, the L tips and swings back, the ring of the b spins one extra turn.
+   Same 10 s round as the line, so all of it falls in the hold. */
+.logo-y { animation: logo-bounce 10s infinite; }
+.logo-L { transform-box: view-box; transform-origin: 1000px 264px; animation: logo-tip 10s ease-in-out infinite; }
+.logo-whirl { transform-box: view-box; transform-origin: 1251.36px 203.86px; animation: logo-whirl 10s ease-in-out infinite; }
 @keyframes logo-turn { to { transform: rotate(360deg); } }
 @keyframes logo-trace {
   0% { stroke-dashoffset: 100; animation-timing-function: ease-in-out; }
   12% { stroke-dashoffset: 0; }
   84% { stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
   95%, 100% { stroke-dashoffset: -100; }
+}
+@keyframes logo-bounce {
+  0%, 25% { transform: translateY(0); animation-timing-function: ease-out; }
+  27% { transform: translateY(-44px); animation-timing-function: ease-in; }
+  29% { transform: translateY(0); animation-timing-function: ease-out; }
+  30.5% { transform: translateY(-18px); animation-timing-function: ease-in; }
+  32%, 100% { transform: translateY(0); }
+}
+@keyframes logo-tip {
+  0%, 36% { transform: rotate(0); }
+  39% { transform: rotate(-14deg); }
+  42% { transform: rotate(6deg); }
+  44.5% { transform: rotate(-2deg); }
+  46%, 100% { transform: rotate(0); }
+}
+@keyframes logo-whirl {
+  0%, 50% { transform: rotate(0); }
+  58%, 100% { transform: rotate(360deg); }
 }
 @keyframes logo-fade {
   0%, 7% { opacity: 0; }
