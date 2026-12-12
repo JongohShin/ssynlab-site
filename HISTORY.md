@@ -10,7 +10,7 @@ How to keep it: add a new entry at the top of the log after every change (date, 
 - The domain is registered at Cafe24, which also runs its DNS. The owner changes DNS there; the records and their limits are in `README.md`, "공개와 도메인".
 - The domain is verified in the owner's GitHub account (the Pages setting reports `protected_domain_state: verified`, and the `_github-pages-challenge-JongohShin` TXT record exists). Other GitHub accounts therefore cannot attach `ssynlab.net` or a subdomain of it to their own site, although the wildcard record `*.ssynlab.net` still exists at Cafe24. That TXT record must stay.
 - The old WordPress site still exists on the Cafe24 hosting account but no longer receives visitors. Its 44 old addresses forward to the matching new pages through `redirect_from`.
-- Content: 23 news posts, 40 papers (2015 to 2026), the PI and the current members, Teaching back to earlier semesters, 9 Lab life photos, the Korean handbook.
+- Content: 24 news posts (as of 2026-12-12), 40 papers (2015 to 2026), the PI and the current members, Teaching back to earlier semesters, 9 Lab life photos, the Korean handbook.
 
 ## Open items
 
@@ -28,11 +28,23 @@ Content the owner has not confirmed:
 5. The postdoc's line "KAIST InnoCORE program" under People. Research teams and "lab manager" were removed at the owner's request; this note was kept and the owner was asked whether to drop it too.
 6. The list "아직 채울 것" at the end of `README.md`: Scholar, ORCID and PubMed links, patents, the date of the last Lab life photo, one empty item in the handbook, a newer CV.
 
+8. ASBA 2026 post (`_posts/2026-12-12-asba-2026.md`): written before the talk. After Dec 13 the owner will add photos; change "will give" to "gave" then and add `image:` to the front matter.
+
 Not checked:
 
 7. Publications year bars: every state was measured in the preview, but the motion itself (bars growing, the number counting up, smooth scrolling) was not watched, because the preview pane was not on screen. The owner was told and has not reported a problem.
 
 ## Log
+
+### 2026-12-12 · News: 6th ASBA Annual Conference, written before the talk
+
+The owner asked for a news post announcing the invited talk at the 6th ASBA Annual Conference (Shenzhen, China, Dec 12 to 16, 2026), to be published before the talk on Dec 13, with no photos yet. Post `_posts/2026-12-12-asba-2026.md`.
+
+- Session and time (S08 Digital Models and Data-driven Design, Sunday Dec 13, 13:50 to 14:00) and the talk title are from the owner's scan of the printed programme. Venue and host are from the invitation letter.
+- Dates are Dec 12 to 16, as the owner gave them and as in the invitation letter; the printed programme's cover says 10 to 16 December.
+- The title has no tense ("Invited talk at ...") so that it can stay after the talk. The body says "will give".
+- No `image:` and no photos. A hidden comment in the post says where they go (`assets/img/news/asba-2026/`). The owner will add them after the talk (open item 8).
+- The owner asked for no middle dot (U+00B7) in the text of this post.
 
 ### 2026-12-10 · Patents on the Publications page
 
