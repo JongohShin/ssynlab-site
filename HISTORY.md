@@ -36,6 +36,10 @@ Not checked:
 
 ## Log
 
+### 2026-12-12 · Header logo: the drawing now repeats on every page
+
+After the moving logo went live, the owner asked for its animation to keep repeating, whichever page the visitor is on ("랩로고 애니메이션은 계속 반복되면 좋을거 같은데 어느 페이지에 있든"). The once-per-session script in `header.html` is gone; the mask on the duck and DNA line is now always on, and a 10 s CSS loop draws the line in (about 1.2 s), holds it, wipes it away from its start (about 1.1 s) and starts again, with the yellow DNA fading in and out alongside. The ring still turns once every 30 s. Everything pauses while the header is off screen. Commit: see the log of main ("Header logo: repeat the drawing on every page").
+
 ### 2026-12-12 · Teaching lead line removed; header logo made to move
 
 The owner asked to remove the line "Courses taught by Jongoh Shin at Chonnam National University, from general biology to AI for biology." from the Teaching page, and asked whether the lab logo could move.

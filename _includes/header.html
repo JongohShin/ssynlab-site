@@ -17,38 +17,6 @@ Phones only: the Menu button opens and closes the list of links. The "js" class 
 links behind the button, so without JavaScript they stay visible and simply wrap.
 {% endcomment %}
 <script>
-  // Logo: the first page of a browser session draws the duck and DNA line in (about a second) once
-  // strand.svg has loaded; later pages show the logo complete. The ring of the "b" turns on every page (CSS).
-  (function () {
-    var logo = document.querySelector('.logo-mark');
-    var strand = logo && logo.querySelector('.logo-strand');
-    if (!strand) return;
-    try {
-      if (sessionStorage.getItem('ssyn-logo-drawn')) return;
-      sessionStorage.setItem('ssyn-logo-drawn', '1');
-    } catch (e) { return; }
-    var started = false;
-    function finish() {
-      logo.classList.remove('logo-wait', 'logo-drawing');
-      strand.removeAttribute('mask');
-    }
-    function start() {
-      if (started) return;
-      started = true;
-      logo.classList.remove('logo-wait');
-      logo.classList.add('logo-drawing');
-      setTimeout(finish, 1500);
-    }
-    strand.setAttribute('mask', 'url(#logo-draw)');
-    logo.classList.add('logo-wait');
-    // An SVG <image> does not report reliably when it has loaded, so load the same file as a picture.
-    var probe = new Image();
-    probe.onload = start;
-    probe.onerror = finish;
-    probe.src = strand.getAttribute('href');
-    setTimeout(function () { if (!started) finish(); }, 2500);
-  })();
-
   (function () {
     var button = document.querySelector('.nav-toggle');
     var nav = document.getElementById('site-nav');
