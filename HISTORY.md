@@ -36,6 +36,10 @@ Not checked:
 
 ## Log
 
+### 2026-12-12 · DESIGN GENOME removed from the logo pictures too
+
+The owner asked for every logo on the site that still carried DESIGN GENOME to be changed as well ("연구실 홈페이지에 디자인 지놈 저거 포함된 로고가 있으면 그것도 바꿔줘"). Four pictures had it: `assets/img/logo.png` (the logo for search engines), `og-image.png` (the picture shown when a link to the site is shared), `favicon.png` (the browser tab icon) and `apple-touch-icon.png` (the phone home-screen icon). In each, only the small DESIGN GENOME letters were painted over with the background (found as separate shapes on that line, right of the y); nothing else moved, so the logo stays where it was in each picture. Messengers and browsers keep old previews and tab icons for a while, so the change can take time to show there. Commit: see the log of main ("Logo pictures: remove DESIGN GENOME").
+
 ### 2026-12-12 · Header logo: DESIGN GENOME removed; three letters move while the line holds
 
 Right after the repeating logo went live, the owner asked for the letters to move while the duck and DNA line stand still ("오리dna선이 안움직이는 시간동안은 글씨에 애니메이션 줘도 될 듯"). A first try, a small wave through all the letters, was shown in a preview and not published: the owner asked for the DESIGN GENOME line to be removed, and for livelier motion that need not involve every letter. The big letters were split out of `base.svg` into `letters.svg` (`#g1` to `#g6`), placed with `<use>`, and `base.svg` (which then held only DESIGN GENOME) was deleted. In each 10 s round, while the line holds, the y bounces twice (about 2.5 s in), the L tips back and swings upright (about 3.6 s in), and the ring of the b spins one extra turn (about 5 s in). Commit: see the log of main ("Header logo: drop DESIGN GENOME; y, L and b move while the line holds").
