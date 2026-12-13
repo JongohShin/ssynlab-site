@@ -501,6 +501,9 @@ section:lang(ko) { line-height: 1.7; }
 .post-body li + li { margin-top: 8px; }
 .post-body strong { color: var(--text); }
 .post-body img { display: block; width: 100%; margin: 24px 0; border-radius: 16px; }
+/* Two portrait photos side by side in a news post: <div class="pair"> with two <img>. */
+.post-body .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0; }
+.post-body .pair img { margin: 0; }
 .back { display: inline-block; margin-top: 8px; text-decoration: none; font-weight: 500; padding: 10px 0; }
 
 /* Visitors whose device asks for reduced motion: only page scrolling and hover fades follow that setting.

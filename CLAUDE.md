@@ -85,7 +85,7 @@ image: /assets/img/news/kmb-fall-2026/1.jpg        # optional, used for link pre
 ---
 ```
 
-Body in Markdown. Images go in `assets/img/news/<slug>/1.jpg, 2.jpg, ...`, resized to at most 1600 px on the long side, JPEG quality about 82, EXIF removed (phone photos carry GPS data). Reference them as `![]({{ '/assets/img/news/<slug>/1.jpg' | relative_url }})`. ASCII file names only.
+Body in Markdown. Images go in `assets/img/news/<slug>/1.jpg, 2.jpg, ...`, resized to at most 1600 px on the long side, JPEG quality about 82, EXIF removed (phone photos carry GPS data). Reference them as `![]({{ '/assets/img/news/<slug>/1.jpg' | relative_url }})`. ASCII file names only. Two portrait photos can sit side by side: put two `<img src="{{ '...' | relative_url }}" alt="...">` in a `<div class="pair">` (see the ASBA 2026 post); otherwise each photo is full width.
 
 **Add a publication.** Run `python3 scripts/add_publication.py <DOI>` and insert the printed entry at the correct place in `_data/publications.yml` (newest first). Then mark the PI as `<b>J. Shin</b>` (only the PI; there is another J. Shin in the 2025 KSBB Journal paper), `#` for equal contribution, `*` for corresponding author, and italicize species names in the title with `<i></i>`. Always take journal, volume, pages and year from Crossref, never from memory. Keep at most four `selected: true` entries; they appear on the home page.
 

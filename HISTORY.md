@@ -4,7 +4,7 @@ What was done to the SSyn Lab website, when and why. The rules that follow from 
 
 How to keep it: add a new entry at the top of the log after every change (date, what, why, commit). Keep "Open items" true: add what is undecided or waiting on the owner, and remove what is settled.
 
-## Where things stand (2026-12-12)
+## Where things stand (2026-12-13)
 
 - The site is live at https://www.ssynlab.net, served by GitHub Pages from the `main` branch of https://github.com/JongohShin/ssynlab-site. HTTPS is enforced. `ssynlab.net`, `http://` and the old preview address `jongohshin.github.io/ssynlab-site` all forward to it.
 - The domain is registered at Cafe24, which also runs its DNS. The owner changes DNS there; the records and their limits are in `README.md`, "공개와 도메인".
@@ -28,13 +28,15 @@ Content the owner has not confirmed:
 5. The postdoc's line "KAIST InnoCORE program" under People. Research teams and "lab manager" were removed at the owner's request; this note was kept and the owner was asked whether to drop it too.
 6. The list "아직 채울 것" at the end of `README.md`: Scholar, ORCID and PubMed links, patents, the date of the last Lab life photo, one empty item in the handbook, a newer CV.
 
-8. ASBA 2026 post (`_posts/2026-12-12-asba-2026.md`): written before the talk. The group photo is in (`1.jpg`). After the talk on Dec 13, change "will give" to "gave"; the owner may add more photos (`2.jpg`, ...).
-
 Not checked:
 
 7. Publications year bars: every state was measured in the preview, but the motion itself (bars growing, the number counting up, smooth scrolling) was not watched, because the preview pane was not on screen. The owner was told and has not reported a problem.
 
 ## Log
+
+### 2026-12-13 · ASBA 2026 post: talk photos, past tense
+
+After the talk in Shenzhen the owner sent two photos of it and asked for the news photos to be updated ("홈페이지 뉴스 사진 업데이트좀"). Both are portraits, so they were put side by side under the text (`2.jpg`, at the podium with the slide on screen; `3.jpg`, at the podium), with the group photo kept below them. A small rule for this was added to the stylesheet (`.post-body .pair`, a two-column grid, also on phones). The photos were resized to 1600 px on the long side, JPEG quality 82, EXIF removed. "will give" became "gave". The link-preview picture (`image:`) stays the group photo, because a wide picture suits previews; the news list and home page show no thumbnails. Previewed in a cloud Chromium at desktop, 375 px and 320 px (no sideways scrolling). Commit: see the log of main ("News: ASBA 2026 talk photos").
 
 ### 2026-12-12 · DESIGN GENOME removed from the logo pictures too
 
