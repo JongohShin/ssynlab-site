@@ -10,7 +10,7 @@ How to keep it: add a new entry at the top of the log after every change (date, 
 - The domain is registered at Cafe24, which also runs its DNS. The owner changes DNS there; the records and their limits are in `README.md`, "공개와 도메인".
 - The domain is verified in the owner's GitHub account (the Pages setting reports `protected_domain_state: verified`, and the `_github-pages-challenge-JongohShin` TXT record exists). Other GitHub accounts therefore cannot attach `ssynlab.net` or a subdomain of it to their own site, although the wildcard record `*.ssynlab.net` still exists at Cafe24. That TXT record must stay.
 - The old WordPress site still exists on the Cafe24 hosting account but no longer receives visitors. Its 44 old addresses forward to the matching new pages through `redirect_from`.
-- Content: 24 news posts (as of 2026-12-12), 40 papers (2015 to 2026), the PI and the current members, Teaching back to earlier semesters, 9 Lab life photos, the Korean handbook.
+- Content: 24 news posts (as of 2026-12-12), 40 papers (2015 to 2027), the PI and the current members, Teaching back to earlier semesters, 9 Lab life photos, the Korean handbook.
 
 ## Open items
 
@@ -33,6 +33,10 @@ Not checked:
 7. Publications year bars: every state was measured in the preview, but the motion itself (bars growing, the number counting up, smooth scrolling) was not watched, because the preview pane was not on screen. The owner was told and has not reported a problem.
 
 ## Log
+
+### 2026-12-20 · Publications: OMV review moved to 2027
+
+The owner asked for "Engineering of bacterial outer membrane vesicles for biotechnological applications" (Biotechnology Advances 94, 109073) to be listed under 2027 ("홈페이지에 이 논문은 2027로 옮기는게 좋을거 같은데"), because volume 94 is the January 2027 issue. In `_data/publications.yml` its year became 2027 and it moved to the top of the list; nothing else in the entry changed. The Publications page now has a 2027 year and bar with this one paper, and 2026 keeps the other five. The total stays 40. Commit: "Publications: move OMV review to 2027".
 
 ### 2026-12-13 · ASBA 2026 post: talk photos, past tense
 

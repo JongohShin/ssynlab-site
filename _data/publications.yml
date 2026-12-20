@@ -1,5 +1,11 @@
 # Newest first. authors: wrap the lab PI in <b></b>; # = equal contribution, * = corresponding.
 # selected: true shows the paper on the home page. Add new papers with scripts/add_publication.py <DOI>.
+- year: 2027
+  title: "Engineering of bacterial outer membrane vesicles for biotechnological applications"
+  authors: "Y. Lee, Y. Choi, K. Kim, D. Lee, <b>J. Shin</b>, S. Yim, S. Kim, K. Jeong, S. Cho, and B.-K. Cho"
+  journal: "Biotechnology Advances"
+  details: "94, 109073"
+  doi: "10.1016/j.biotechadv.2026.109073"
 - year: 2026
   title: "The iModulon framework: how x-AI reveals microbial regulatory logic"
   authors: "K. Kim, E.A. Catoiu, Y. Lee, D. Lee, C. Lee, J. Lee, <b>J. Shin</b>, B. Palsson*, and B.-K. Cho*"
@@ -19,12 +25,6 @@
   details: "123, e2531884123"
   doi: "10.1073/pnas.2531884123"
   selected: true
-- year: 2026
-  title: "Engineering of bacterial outer membrane vesicles for biotechnological applications"
-  authors: "Y. Lee, Y. Choi, K. Kim, D. Lee, <b>J. Shin</b>, S. Yim, S. Kim, K. Jeong, S. Cho, and B.-K. Cho"
-  journal: "Biotechnology Advances"
-  details: "94, 109073"
-  doi: "10.1016/j.biotechadv.2026.109073"
 - year: 2026
   title: "Gut bacterial O-demethylation modulates systemic exposure to oral etoposide"
   authors: "A. Tripathi, T.E. Kyawt, <b>J. Shin</b>, K. Won, A.T. Armstrong, G. Ilktach, P. Sullivan, H.A. Weilbaker, Y. Ko, S. Lee, W. Lee, B.R. Cooper, B.-K. Cho, J. Orjala, H. Lee, and H. Jeong"
