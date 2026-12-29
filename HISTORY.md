@@ -4,13 +4,13 @@ What was done to the SSyn Lab website, when and why. The rules that follow from 
 
 How to keep it: add a new entry at the top of the log after every change (date, what, why, commit). Keep "Open items" true: add what is undecided or waiting on the owner, and remove what is settled.
 
-## Where things stand (2026-12-13)
+## Where things stand (2026-12-29)
 
 - The site is live at https://www.ssynlab.net, served by GitHub Pages from the `main` branch of https://github.com/JongohShin/ssynlab-site. HTTPS is enforced. `ssynlab.net`, `http://` and the old preview address `jongohshin.github.io/ssynlab-site` all forward to it.
 - The domain is registered at Cafe24, which also runs its DNS. The owner changes DNS there; the records and their limits are in `README.md`, "공개와 도메인".
 - The domain is verified in the owner's GitHub account (the Pages setting reports `protected_domain_state: verified`, and the `_github-pages-challenge-JongohShin` TXT record exists). Other GitHub accounts therefore cannot attach `ssynlab.net` or a subdomain of it to their own site, although the wildcard record `*.ssynlab.net` still exists at Cafe24. That TXT record must stay.
 - The old WordPress site still exists on the Cafe24 hosting account but no longer receives visitors. Its 44 old addresses forward to the matching new pages through `redirect_from`.
-- Content: 24 news posts (as of 2026-12-12), 40 papers (2015 to 2027), the PI and the current members, Teaching back to earlier semesters, 9 Lab life photos, the Korean handbook.
+- Content: 24 news posts (as of 2026-12-12), 41 papers (2015 to 2027), the PI and the current members, Teaching back to earlier semesters, 9 Lab life photos, the Korean handbook.
 
 ## Open items
 
@@ -33,6 +33,10 @@ Not checked:
 7. Publications year bars: every state was measured in the preview, but the motion itself (bars growing, the number counting up, smooth scrolling) was not watched, because the preview pane was not on screen. The owner was told and has not reported a problem.
 
 ## Log
+
+### 2026-12-29 · Publications: KSBB Journal review added
+
+The owner sent the PDF of the review "Engineering Next-generation Non-model Microbial Cell Factories through Synthetic Biology" (KSBB Journal 41, 393-404) and asked for it on the site under its English title ("해당논문 성과 (영어제목으로) 홈페이지 성과 업데이트 해줘"). It is the first entry of 2026 in `_data/publications.yml`; `#` marks the two equal first authors, both "J. Shin", and only the PI is bold. The issue comes out on 2026-12-31, and the owner chose to publish the entry before that ("지금 올려줘"). The details come from the publisher's PDF, not from Crossref, because the DOI link did not open yet on 2026-12-29; check it after the 31st. The total is now 41, with six papers in 2026. Commit: "Add publication: KSBB Journal review on non-model cell factories".
 
 ### 2026-12-20 · Publications: OMV review moved to 2027
 

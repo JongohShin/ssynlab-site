@@ -7,6 +7,12 @@
   details: "94, 109073"
   doi: "10.1016/j.biotechadv.2026.109073"
 - year: 2026
+  title: "Engineering Next-generation Non-model Microbial Cell Factories through Synthetic Biology"
+  authors: "<b>J. Shin#</b>, J. Shin#, M.H. Noh, H.G. Lim, J.H. Ahn, J. Lee, S.S. Yim, S. Jang, and S.-H. Baek*"
+  journal: "KSBB Journal"
+  details: "41, 393-404"
+  doi: "10.7841/ksbbj.2026.41.4.393"
+- year: 2026
   title: "The iModulon framework: how x-AI reveals microbial regulatory logic"
   authors: "K. Kim, E.A. Catoiu, Y. Lee, D. Lee, C. Lee, J. Lee, <b>J. Shin</b>, B. Palsson*, and B.-K. Cho*"
   journal: "mSystems"
