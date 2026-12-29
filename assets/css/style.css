@@ -156,11 +156,9 @@ p { margin: 0; }
   position: relative; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px;
   align-items: center; min-height: 680px; padding-top: 80px; padding-bottom: 72px;
 }
-.hero-kicker { color: rgba(255, 255, 255, 0.72); font-weight: 500; margin-bottom: 20px; }
 /* Each sentence of the headline keeps to its own line where there is room. */
 .hero-copy h1 { font-size: clamp(36px, 4.4vw, 52px); }
 .hero-copy h1 span { display: inline-block; }
-.hero-dark .lead { color: rgba(255, 255, 255, 0.84); margin-top: 24px; }
 .hero-dark .btn { background: #FFFFFF; color: var(--navy); }
 .hero-dark .btn:hover { background: var(--bg-3); color: var(--navy-dark); }
 .hero-dark .btn-outline { border-color: rgba(255, 255, 255, 0.6); color: #FFFFFF; }

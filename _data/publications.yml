@@ -112,6 +112,7 @@
   journal: "Microbiome"
   details: "9, 240"
   doi: "10.1186/s40168-021-01189-5"
+  selected: true
 - year: 2021
   title: "Genome-Scale Analysis of <i>Acetobacterium woodii</i> Identifies Translational Regulation of Acetogenesis"
   authors: "<b>J. Shin</b>, Y. Song, S. Kang, S. Jin, J.K. Lee, D.R. Kim, S.C. Kim, S. Cho, V. Müller, B.-K. Cho"

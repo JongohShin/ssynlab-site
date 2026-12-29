@@ -48,17 +48,17 @@ groups:
         role: M.S. student (integrated B.S. and M.S.)
         since: Fall 2026
         photo: /assets/img/people/seolmin-oh.jpg
+      - name: Hyunji Kim
+        role: M.S. student (integrated B.S. and M.S.)
+        since: March 2027
+        photo: /assets/img/people/hyunji-kim.jpg
+      - name: Chaeeun Kim
+        role: M.S. student (integrated B.S. and M.S.)
+        since: March 2027
+        photo: /assets/img/people/chaeeun-kim.jpg
 
   - title: Undergraduate researchers
     members:
-      - name: Hyunji Kim
-        role: Undergraduate researcher (integrated B.S. and M.S.)
-        since: Fall 2025
-        photo: /assets/img/people/hyunji-kim.jpg
-      - name: Chaeeun Kim
-        role: Undergraduate researcher (integrated B.S. and M.S.)
-        since: Fall 2025
-        photo: /assets/img/people/chaeeun-kim.jpg
       - name: Seojun Lee
         role: Undergraduate researcher (integrated B.S. and M.S.)
         since: Spring 2026

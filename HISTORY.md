@@ -34,6 +34,14 @@ Not checked:
 
 ## Log
 
+### 2026-12-29 · People: Hyunji Kim and Chaeeun Kim moved to Graduate students
+
+The owner asked for both to be moved from Undergraduate researchers to Graduate students, with March 2027 as the date ("Graduate students로 옮겨주고 March 2027 로 해주면 좋을 듯"). They stand after Seolmin Oh, with "Since March 2027" in the owner's wording (it was Fall 2025). Their role became "M.S. student (integrated B.S. and M.S.)", the wording Seolmin Oh already has; the owner did not give a role. Published together with the home page change below.
+
+### 2026-12-29 · Home page: two lines removed from the top, older papers under Selected publications
+
+The owner asked for the lines "Systems and Synthetic Biology Lab, Chonnam National University" and "We combine systems biology, synthetic biology and AI." to be taken off the home page, and for papers from before 2023 under Selected publications ("Selected publication에 2023 이전 논문도 넣어주면 좋을 듯"). The dark band now holds only the headline, the two buttons and the animation; the two CSS rules that only those lines used are gone. The page title in the browser tab and search results is unchanged, and so is the longer paragraph on Research that starts with similar words. One paper was marked `selected: true`, so the list has five: Microbiome 2021 (ageing and rejuvenation microbiome, the PI as co-first author). ACS Synthetic Biology 2019 was suggested too, and the owner left it out. The four already there stay. Commit: see the log of main ("Home: remove two hero lines, add a 2021 selected publication; People: two new graduate students").
+
 ### 2026-12-29 · Publications: KSBB Journal review added
 
 The owner sent the PDF of the review "Engineering Next-generation Non-model Microbial Cell Factories through Synthetic Biology" (KSBB Journal 41, 393-404) and asked for it on the site under its English title ("해당논문 성과 (영어제목으로) 홈페이지 성과 업데이트 해줘"). It is the first entry of 2026 in `_data/publications.yml`; `#` marks the two equal first authors, both "J. Shin", and only the PI is bold. The issue comes out on 2026-12-31, and the owner chose to publish the entry before that ("지금 올려줘"). The details come from the publisher's PDF, not from Crossref, because the DOI link did not open yet on 2026-12-29; check it after the 31st. The total is now 41, with six papers in 2026. Commit: "Add publication: KSBB Journal review on non-model cell factories".
