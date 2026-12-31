@@ -4,7 +4,7 @@ What was done to the SSyn Lab website, when and why. The rules that follow from 
 
 How to keep it: add a new entry at the top of the log after every change (date, what, why, commit). Keep "Open items" true: add what is undecided or waiting on the owner, and remove what is settled.
 
-## Where things stand (2026-12-29)
+## Where things stand (2026-12-31)
 
 - The site is live at https://www.ssynlab.net, served by GitHub Pages from the `main` branch of https://github.com/JongohShin/ssynlab-site. HTTPS is enforced. `ssynlab.net`, `http://` and the old preview address `jongohshin.github.io/ssynlab-site` all forward to it.
 - The domain is registered at Cafe24, which also runs its DNS. The owner changes DNS there; the records and their limits are in `README.md`, "공개와 도메인".
@@ -33,6 +33,18 @@ Not checked:
 7. Publications year bars: every state was measured in the preview, but the motion itself (bars growing, the number counting up, smooth scrolling) was not watched, because the preview pane was not on screen. The owner was told and has not reported a problem.
 
 ## Log
+
+### 2026-12-31 · New logo: two strands that twist into a double helix and become the duck
+
+The owner wanted a new idea for the lab logo with synthetic biology in it, and kept the letters of the old one. The direction came from the owner in steps: two lines that recombine into the duck ("선 두개가 재조합되서 지금 오리 로고로 나오는걸로"), yellow and navy at half and half, and DNA that shows from the twist alone, without rungs ("빗금 없이도 DNA로 볼 수 있도록"). No. 18 of the drafts was chosen, with moving letters like the logo before it, and a round of 6 s after seeing 12, 9 and 6 s ("6초로 올리기").
+
+- `_includes/logo.html`: the new duck as filled outlines; the ring of the "b" is plain navy now.
+- `assets/js/logo.js` (new, loaded in `_layouts/default.html`): forms the duck out of two straight strands and takes it back, once a round.
+- `assets/css/style.css`: the motion of the y, the L and the ring of the b, on the same round of 6 s. The slow 30 s turn of the ring and the drawn-in line are gone.
+- `logo.png`, `og-image.png`, `favicon.png` and `apple-touch-icon.png` show the new logo, at the same size and place as before. `strand.svg` and `inner.svg` (the old duck) were removed; they are in the git history.
+- Checked before publishing: the new code ran on the live home page in the owner's Chrome (in that tab only) at desktop width.
+- The owner's Dropbox working copy needs a `git pull` before it is used again, because this was published from the cloud.
+- Commit: see the log of `main` ("New logo: double-helix duck, animated").
 
 ### 2026-12-29 · People: Hyunji Kim and Chaeeun Kim moved to Graduate students
 

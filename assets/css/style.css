@@ -68,53 +68,42 @@ p { margin: 0; }
 .site-header .logo { display: block; line-height: 0; }
 /* The logo (_includes/logo.html) is cropped close to the artwork, so this height is the height of the drawing itself. */
 .site-header .logo svg { display: block; height: 44px; width: auto; overflow: hidden; }
-/* Logo motion: the ring of the "b" turns once every 30 s. */
-.logo-ring { transform-box: view-box; transform-origin: 1251.36px 203.86px; animation: logo-turn 30s linear infinite; }
-/* The duck and DNA line draws in (about 1 s), stays, wipes away from its start and draws in again, every 10 s,
-   on every page; the yellow DNA fades with it. Owner's request, 2026-12-12. */
-.logo-trace { stroke-dasharray: 100; animation: logo-trace 10s infinite; }
-.logo-inner { animation: logo-fade 10s infinite; }
-.js .logo-mark:not(.on) .logo-ring,
-.js .logo-mark:not(.on) .logo-trace,
-.js .logo-mark:not(.on) .logo-inner,
+/* Logo motion, a round of 6 s, on every page. assets/js/logo.js forms the duck out of two strands (0 to 2 s),
+   holds it, and takes it back to two strands (5.3 to 5.9 s); it reads its time from the animation of .logo-y.
+   While the duck holds, three letters take turns (owner's requests, 2026-12-12 and 2026-12-31): the y bounces,
+   the L tips and swings back, the ring of the b opens, turns once and closes. If a time changes here, change
+   ROUND, FORM, BACK and END in logo.js too. */
+.logo-y { animation: logo-bounce 6s infinite; }
+.logo-L { transform-box: view-box; transform-origin: 1000px 264px; animation: logo-tip 6s ease-in-out infinite; }
+.logo-whirl {
+  transform-box: view-box; transform-origin: 1251.36px 203.86px; stroke-dasharray: 100 0;
+  animation: logo-whirl 6s ease-in-out infinite, logo-open 6s ease-in-out infinite;
+}
 .js .logo-mark:not(.on) .logo-y,
 .js .logo-mark:not(.on) .logo-L,
 .js .logo-mark:not(.on) .logo-whirl { animation-play-state: paused; }
-/* While the line holds, three letters take turns, once a round (owner's request, 2026-12-12: livelier,
-   but not every letter): the y bounces, the L tips and swings back, the ring of the b spins one extra turn.
-   Same 10 s round as the line, so all of it falls in the hold. */
-.logo-y { animation: logo-bounce 10s infinite; }
-.logo-L { transform-box: view-box; transform-origin: 1000px 264px; animation: logo-tip 10s ease-in-out infinite; }
-.logo-whirl { transform-box: view-box; transform-origin: 1251.36px 203.86px; animation: logo-whirl 10s ease-in-out infinite; }
-@keyframes logo-turn { to { transform: rotate(360deg); } }
-@keyframes logo-trace {
-  0% { stroke-dashoffset: 100; animation-timing-function: ease-in-out; }
-  12% { stroke-dashoffset: 0; }
-  84% { stroke-dashoffset: 0; animation-timing-function: ease-in-out; }
-  95%, 100% { stroke-dashoffset: -100; }
-}
 @keyframes logo-bounce {
-  0%, 25% { transform: translateY(0); animation-timing-function: ease-out; }
-  27% { transform: translateY(-44px); animation-timing-function: ease-in; }
-  29% { transform: translateY(0); animation-timing-function: ease-out; }
-  30.5% { transform: translateY(-18px); animation-timing-function: ease-in; }
-  32%, 100% { transform: translateY(0); }
+  0%, 38% { transform: translateY(0); animation-timing-function: ease-out; }
+  40% { transform: translateY(-44px); animation-timing-function: ease-in; }
+  42% { transform: translateY(0); animation-timing-function: ease-out; }
+  43.5% { transform: translateY(-18px); animation-timing-function: ease-in; }
+  45%, 100% { transform: translateY(0); }
 }
 @keyframes logo-tip {
-  0%, 36% { transform: rotate(0); }
-  39% { transform: rotate(-14deg); }
-  42% { transform: rotate(6deg); }
-  44.5% { transform: rotate(-2deg); }
-  46%, 100% { transform: rotate(0); }
+  0%, 50% { transform: rotate(0); }
+  52.5% { transform: rotate(-14deg); }
+  55% { transform: rotate(6deg); }
+  57% { transform: rotate(-2deg); }
+  58.5%, 100% { transform: rotate(0); }
 }
 @keyframes logo-whirl {
-  0%, 50% { transform: rotate(0); }
-  58%, 100% { transform: rotate(360deg); }
+  0%, 65% { transform: rotate(0); }
+  79%, 100% { transform: rotate(360deg); }
 }
-@keyframes logo-fade {
-  0%, 7% { opacity: 0; }
-  14%, 82% { opacity: 1; }
-  89%, 100% { opacity: 0; }
+@keyframes logo-open {
+  0%, 64% { stroke-dasharray: 100 0; }
+  68%, 76% { stroke-dasharray: 72 28; }
+  80%, 100% { stroke-dasharray: 100 0; }
 }
 .site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; }
 .site-nav a { color: var(--text); text-decoration: none; padding: 10px 0; }

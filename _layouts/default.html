@@ -20,7 +20,7 @@
   </main>
   {% include footer.html %}
   {% comment %}
-  Drawings (svg.ico) and the ring of the header logo (svg.logo-mark) only move while they are on screen:
+  Drawings (svg.ico) and the header logo (svg.logo-mark) only move while they are on screen:
   the "on" class lets their CSS animations run.
   Without this script, or in a browser without IntersectionObserver, they simply keep moving.
   {% endcomment %}
@@ -38,5 +38,6 @@
       for (var j = 0; j < icons.length; j++) watch.observe(icons[j]);
     })();
   </script>
+  <script src="{{ '/assets/js/logo.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}" defer></script>
 </body>
 </html>
