@@ -37,6 +37,12 @@ plugins:
   - jekyll-sitemap
 
 defaults:
+  # The link-preview picture of every page (KakaoTalk, Slack). GitHub Pages runs an old jekyll-seo-tag that reads only
+  # the image of the page itself, not "image:" above, so it is given to each page here. A post's own "image:" wins.
+  - scope:
+      path: ""
+    values:
+      image: /assets/img/og-image.png
   - scope:
       path: ""
       type: posts

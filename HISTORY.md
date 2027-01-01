@@ -4,7 +4,7 @@ What was done to the SSyn Lab website, when and why. The rules that follow from 
 
 How to keep it: add a new entry at the top of the log after every change (date, what, why, commit). Keep "Open items" true: add what is undecided or waiting on the owner, and remove what is settled.
 
-## Where things stand (2026-12-31)
+## Where things stand (2027-01-01)
 
 - The site is live at https://www.ssynlab.net, served by GitHub Pages from the `main` branch of https://github.com/JongohShin/ssynlab-site. HTTPS is enforced. `ssynlab.net`, `http://` and the old preview address `jongohshin.github.io/ssynlab-site` all forward to it.
 - The domain is registered at Cafe24, which also runs its DNS. The owner changes DNS there; the records and their limits are in `README.md`, "공개와 도메인".
@@ -33,6 +33,10 @@ Not checked:
 7. Publications year bars: every state was measured in the preview, but the motion itself (bars growing, the number counting up, smooth scrolling) was not watched, because the preview pane was not on screen. The owner was told and has not reported a problem.
 
 ## Log
+
+### 2027-01-01 · Link previews show the logo
+
+After the new logo went live it turned out that no page except the news posts with their own photo carried a picture for link previews (`og:image`), so a link sent in KakaoTalk or Slack came without the logo. GitHub Pages runs an old jekyll-seo-tag that reads only the image of the page itself and ignores `image:` at the top of `_config.yml`. The picture is now given to every page through `defaults` in `_config.yml`; a news post with its own `image:` keeps its photo. The owner was asked and said to fix and publish it ("고쳐서 올리기"). Commit: see the log of `main` ("Link previews: show the logo picture on every page").
 
 ### 2026-12-31 · New logo: two strands that twist into a double helix and become the duck
 
